@@ -1088,7 +1088,19 @@ body{overflow-x:hidden!important;line-height:1.55!important}
 @media(max-width:650px){#cmms-v1-view .cmms-metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important}#cmms-v1-view .cmms-metric{min-height:96px!important}#cmms-v1-view .cmms-metric strong{font-size:32px!important}}
 </style>
 
-</head>
+<style>
+/* Home dashboard design 1 — isolated so the existing request workflow remains unchanged */
+body.home-dashboard-active #topbar{display:none!important}
+body.home-dashboard-active #main-content.content{max-width:none!important;width:100%!important;margin:0!important;padding:0!important}
+body.home-dashboard-active #main-content>#quick-actions,
+body.home-dashboard-active #main-content>#dashboard-kpis,
+body.home-dashboard-active #main-content>#mehrsa-control-center,
+body.home-dashboard-active #main-content>.request-workspace{display:none!important}
+#mehrsa-home-dashboard{display:none;width:100%;min-height:100vh;margin:0;padding:0;overflow:hidden;background:#0B1020}
+#mehrsa-home-dashboard.active{display:block}
+#mehrsa-home-dashboard iframe{display:block;width:100%;height:100vh;min-height:720px;border:0;background:#0B1020}
+@media(max-width:700px){#mehrsa-home-dashboard iframe{min-height:100vh}}
+</style></head>
 <body>
 
 <!-- ROLE SCREEN -->
@@ -1142,6 +1154,7 @@ body{overflow-x:hidden!important;line-height:1.55!important}
       </div>
     </div><div class="hero-caption">سامانه عملیات فنی</div></section>
 <div class="content" id="main-content" style="display:none">
+  <section id="mehrsa-home-dashboard" aria-label="داشبورد اصلی"><iframe id="mehrsa-home-dashboard-frame" title="داشبورد نگهداری و تعمیرات" src="./dashboard-v1.html?embedded=1"></iframe></section>
   <div id="quick-actions" class="quick-actions" aria-hidden="true" style="display:none"></div>
   <div id="dashboard-kpis"></div>
   <section id="mehrsa-control-center" class="control-center" aria-live="polite"></section>
@@ -1851,8 +1864,8 @@ function inboxItems(){
 function switchView(v){
   if(v==="cmms" && !cmmsCanAccess()){alert("شما دسترسی به ماژول تعمیرات و نگهداری ندارید.");return;}
   const requestedView=v;
-  if(v==="home")v="control";
   currentView=v;
+  const homeDashboard=document.getElementById("mehrsa-home-dashboard");
   const controlCenter=document.getElementById("mehrsa-control-center");
   const dashboardKpis=document.getElementById("dashboard-kpis");
   const workspace=document.querySelector(".request-workspace");
@@ -1860,11 +1873,14 @@ function switchView(v){
   const reqList=document.getElementById("req-list");
   const workOrders=document.getElementById("work-orders");
   const cmms=document.getElementById("cmms-v1-view");
+  const isHome=v==="home";
   const isDashboard=v==="control";
   const isModule=v==="work"||v==="cmms";
+  document.body.classList.toggle("home-dashboard-active",isHome);
+  if(homeDashboard)homeDashboard.classList.toggle("active",isHome);
   if(controlCenter)controlCenter.style.display=isDashboard?"":"none";
   if(dashboardKpis)dashboardKpis.style.display=isDashboard?"":"none";
-  if(workspace){workspace.style.display=isDashboard?"none":"";workspace.classList.toggle("module-focus",isModule);}
+  if(workspace){workspace.style.display=(isDashboard||isHome)?"none":"";workspace.classList.toggle("module-focus",isModule);}
   if(detailColumn)detailColumn.style.display=isModule?"none":"";
   if(reqList)reqList.style.display=isModule?"none":"block";
   if(workOrders)workOrders.style.display=v==="work"?"block":"none";
@@ -1873,14 +1889,21 @@ function switchView(v){
   if(v==="cmms"){renderCMMSView();cmmsLoadData();}
   document.querySelectorAll(".pipe-step").forEach(el=>el.classList.toggle("active",el.dataset.view===v));
   document.querySelectorAll(".top-quick-nav [data-view],.mobile-bottom-nav [data-view]").forEach(el=>{
-    const active=(requestedView==="home"||v==="control")?el.dataset.view==="home":el.dataset.view===v;
+    const active=isHome?el.dataset.view==="home":el.dataset.view===v;
     el.classList.toggle("active",active);
     if(active)el.setAttribute("aria-current","page");else el.removeAttribute("aria-current");
   });
-  if(!isDashboard)renderList();
-  const target=isDashboard?controlCenter:workspace;
-  if(target)target.scrollIntoView({behavior:"smooth",block:"start"});
+  if(!isDashboard&&!isHome)renderList();
+  if(!isHome)document.getElementById("topbar")?.style.removeProperty("display");
+  if(!isHome){const target=isDashboard?controlCenter:workspace;if(target)target.scrollIntoView({behavior:"smooth",block:"start"});}
 }
+window.addEventListener("message",function(event){
+  if(event.source!==document.getElementById("mehrsa-home-dashboard-frame")?.contentWindow)return;
+  const data=event.data||{};
+  if(data.type==="mehrsa:navigate" && ["home","work","cmms","all","inbox","inprogress","done"].includes(data.view))switchView(data.view);
+  if(data.type==="mehrsa:logout" && typeof cloudLogout==="function")cloudLogout();
+});
+
 function renderAll(){
   renderControlCenter();
   renderKPIs();
