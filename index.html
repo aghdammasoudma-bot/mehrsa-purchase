@@ -1161,6 +1161,55 @@ body.home-dashboard-active #main-content>.request-workspace{display:none!importa
 }
 </style>
 
+
+<script id="mehrsa-right-sidebar-runtime-fix">
+(function(){
+ const css = `
+ :root{--mehrsa-sidebar-width:258px}
+ .management-hero.has-profile-nav{display:block!important}
+ .management-hero.has-profile-nav>.top-profile{
+  position:fixed!important;top:0!important;right:0!important;left:auto!important;bottom:0!important;
+  width:258px!important;min-width:258px!important;max-width:258px!important;height:100vh!important;
+  max-height:100vh!important;min-height:100vh!important;margin:0!important;
+  transform:none!important;visibility:visible!important;display:flex!important;flex-direction:column!important;
+  align-items:stretch!important;overflow-y:auto!important;overflow-x:hidden!important;
+  border-radius:0!important;z-index:5000!important;
+ }
+ .management-hero.has-profile-nav>.top-profile>.top-quick-nav{
+  display:flex!important;position:static!important;flex-direction:column!important;
+  grid-template-columns:none!important;width:100%!important;max-height:none!important;overflow:visible!important;
+ }
+ #main-content.content{
+  width:auto!important;max-width:none!important;margin-right:258px!important;margin-left:0!important;
+  padding:18px 26px 40px!important;box-sizing:border-box!important;
+ }
+ #topbar{margin-right:258px!important;margin-left:0!important;padding-right:22px!important;padding-left:22px!important;width:auto!important;box-sizing:border-box!important}
+ .management-hero.has-profile-nav>img.hero-industrial{
+  display:block!important;width:calc(100% - 258px)!important;max-width:none!important;
+  margin-right:258px!important;margin-left:0!important;
+ }
+ body.home-dashboard-active #main-content.content{margin-right:258px!important;margin-left:0!important;padding:0!important}
+ body.home-dashboard-active #mehrsa-home-dashboard{margin-right:0!important;width:100%!important}
+ body.home-dashboard-active #mehrsa-home-dashboard iframe{width:100%!important;height:100vh!important}
+ @media(max-width:700px){
+  .management-hero.has-profile-nav>.top-profile{
+   right:0!important;left:auto!important;transform:none!important;width:220px!important;
+   min-width:220px!important;max-width:220px!important;height:100dvh!important;max-height:100dvh!important;
+  }
+  #main-content.content{margin-right:220px!important;margin-left:0!important;padding:12px 10px 80px!important}
+  #topbar{margin-right:220px!important;margin-left:0!important}
+  .management-hero.has-profile-nav>img.hero-industrial{width:calc(100% - 220px)!important;margin-right:220px!important;margin-left:0!important}
+ }`;
+ function apply(){
+  if(document.getElementById('mehrsa-right-sidebar-runtime-final')) return;
+  const st=document.createElement('style');st.id='mehrsa-right-sidebar-runtime-final';st.textContent=css;
+  document.head.appendChild(st);
+ }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',apply,{once:true});
+ else apply();
+ window.addEventListener('load',apply,{once:true});
+})();
+</script>
 </head>
 <body>
 
