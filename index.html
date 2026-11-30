@@ -1100,7 +1100,68 @@ body.home-dashboard-active #main-content>.request-workspace{display:none!importa
 #mehrsa-home-dashboard.active{display:block}
 #mehrsa-home-dashboard iframe{display:block;width:100%;height:100vh;min-height:720px;border:0;background:#0B1020}
 @media(max-width:700px){#mehrsa-home-dashboard iframe{min-height:100vh}}
-</style></head>
+</style>
+<style id="mehrsa-single-right-fixed-sidebar-20261130">
+:root{--mehrsa-sidebar-width:258px}
+@media(min-width:701px){
+ #management-hero.has-profile-nav>.top-profile{
+  position:fixed!important;z-index:1500!important;top:0!important;right:0!important;left:auto!important;bottom:0!important;
+  width:var(--mehrsa-sidebar-width)!important;height:100vh!important;min-height:100vh!important;max-height:100vh!important;
+  margin:0!important;padding:22px 16px 24px!important;box-sizing:border-box!important;
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:16px!important;
+  overflow-y:auto!important;overflow-x:hidden!important;border:0!important;border-left:1px solid #294260!important;border-radius:0!important;
+  background:linear-gradient(180deg,#101D35 0%,#172B4D 55%,#102039 100%)!important;
+  box-shadow:-8px 0 28px rgba(9,24,48,.16)!important;color:#F3F6FC!important;
+  transform:none!important
+ }
+ #management-hero.has-profile-nav>.top-profile>.top-quick-nav{
+  display:flex!important;position:static!important;flex:1 1 auto!important;flex-direction:column!important;
+  align-items:stretch!important;justify-content:flex-start!important;width:100%!important;max-height:none!important;
+  overflow-y:auto!important;overflow-x:hidden!important;gap:8px!important;padding:18px 0!important;margin:0!important;
+  border-top:1px solid rgba(255,255,255,.13)!important;border-bottom:1px solid rgba(255,255,255,.13)!important
+ }
+ #management-hero.has-profile-nav>.top-profile>.top-quick-nav button{
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:11px!important;
+  width:100%!important;min-width:0!important;min-height:46px!important;padding:9px 12px!important;
+  border-radius:11px!important;border:1px solid transparent!important;background:transparent!important;
+  color:#D6E1F2!important;font-size:12px!important;font-weight:650!important;text-align:right!important;white-space:normal!important
+ }
+ #management-hero.has-profile-nav>.top-profile>.top-quick-nav button:hover,
+ #management-hero.has-profile-nav>.top-profile>.top-quick-nav button.active{
+  background:linear-gradient(100deg,rgba(73,119,222,.30),rgba(80,102,190,.17))!important;
+  border-color:rgba(128,162,235,.28)!important;color:#fff!important
+ }
+ #management-hero.has-profile-nav>.top-profile>.top-quick-nav button>span{
+  display:grid!important;place-items:center!important;width:30px!important;height:30px!important;flex:0 0 30px!important;
+  border-radius:9px!important;background:rgba(113,151,224,.16)!important;color:#BBD0FF!important
+ }
+ #management-hero.has-profile-nav>.top-profile>.top-quick-nav button.top-nav-primary{
+  justify-content:center!important;background:linear-gradient(110deg,#4F7CFF,#6C63E8)!important;
+  border:0!important;color:#fff!important;box-shadow:0 7px 16px rgba(79,124,255,.24)!important
+ }
+ #management-hero.has-profile-nav>.top-profile>.top-quick-nav button.nav-logout{margin-top:auto!important;color:#F2B9BF!important}
+ #management-hero.has-profile-nav>img.hero-industrial{
+  width:calc(100% - var(--mehrsa-sidebar-width) - 44px)!important;
+  margin:14px 22px 14px calc(var(--mehrsa-sidebar-width) + 22px)!important
+ }
+ #main-content.content{
+  width:auto!important;max-width:none!important;
+  margin:0 var(--mehrsa-sidebar-width) 0 0!important;padding:18px 26px 40px!important;box-sizing:border-box!important
+ }
+ body.home-dashboard-active #main-content.content{
+  width:auto!important;max-width:none!important;margin:0 var(--mehrsa-sidebar-width) 0 0!important;padding:0!important
+ }
+ body.home-dashboard-active #mehrsa-home-dashboard iframe{width:100%!important;height:100vh!important;min-height:720px!important}
+ #topbar{margin-right:var(--mehrsa-sidebar-width)!important}
+}
+@media(max-width:700px){
+ #management-hero.has-profile-nav>.top-profile{display:none!important}
+ #main-content.content{margin:0!important}
+ body.home-dashboard-active #main-content.content{margin:0!important}
+}
+</style>
+
+</head>
 <body>
 
 <!-- ROLE SCREEN -->
