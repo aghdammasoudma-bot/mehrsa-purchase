@@ -4130,6 +4130,100 @@ function renderControlCenter(){
 }
 </style>
 
+
+<style id="mehrsa-menu-only-selected-concept">
+/* MENU ONLY — selected dark industrial navigation concept */
+:root{--mehrsa-sidebar-width:282px!important}
+#top-profile{
+ width:282px!important;min-width:282px!important;max-width:282px!important;
+ padding:25px 17px 19px!important;gap:17px!important;
+ background:linear-gradient(165deg,#0D2238 0%,#12314B 58%,#10263D 100%)!important;
+ border-right:1px solid rgba(255,255,255,.07)!important;
+ box-shadow:5px 0 28px rgba(8,25,42,.18)!important;
+}
+#top-profile:before{
+ content:"MEHRSA"!important;display:block!important;direction:ltr!important;text-align:left!important;
+ color:#F5FAFF!important;font-size:23px!important;font-weight:900!important;letter-spacing:2.4px!important;
+ line-height:1.2!important;padding:5px 9px 0!important;border:0!important;
+}
+#top-profile:after{
+ content:"TECHNICAL OPERATIONS"!important;display:block!important;direction:ltr!important;text-align:left!important;
+ color:#80A9C5!important;font-size:9px!important;font-weight:800!important;letter-spacing:1.8px!important;
+ margin-top:-15px!important;padding:0 10px 17px!important;border-bottom:1px solid rgba(211,231,246,.13)!important;
+}
+#top-profile .top-profile-trigger{
+ min-height:66px!important;padding:11px 12px!important;gap:12px!important;
+ border:1px solid rgba(190,218,239,.15)!important;border-radius:11px!important;
+ background:linear-gradient(110deg,rgba(255,255,255,.105),rgba(255,255,255,.045))!important;
+ box-shadow:inset 0 1px rgba(255,255,255,.045)!important;
+}
+#top-profile .top-profile-trigger:before{
+ content:"";display:block!important;flex:0 0 38px!important;width:38px!important;height:38px!important;
+ border-radius:12px!important;background:linear-gradient(145deg,#24A9B1,#1769AA)!important;
+ box-shadow:0 5px 14px rgba(10,110,209,.22)!important;
+}
+#top-profile .top-profile-identity{align-items:flex-start!important;gap:5px!important}
+#top-profile .top-profile-identity strong{font-size:12px!important;font-weight:800!important;color:#F8FBFF!important}
+#top-profile .top-profile-identity small{font-size:10px!important;color:#9DB8CC!important}
+#top-profile .top-profile-chevron{color:#9DB8CC!important;font-size:18px!important}
+#top-profile .top-quick-nav{
+ gap:7px!important;padding:1px 0 10px!important;margin:0!important;
+}
+#top-profile .top-quick-nav:before{
+ content:"WORKSPACE     /     منوی اصلی"!important;
+ color:#7797B0!important;font-size:9px!important;font-weight:800!important;
+ letter-spacing:.8px!important;padding:4px 11px 10px!important;
+}
+#top-profile .top-quick-nav button{
+ position:relative!important;min-height:47px!important;padding:7px 11px!important;
+ gap:12px!important;border-radius:10px!important;border:1px solid transparent!important;
+ color:#C6D5E1!important;font-size:12px!important;font-weight:650!important;
+ transition:background .16s ease,border-color .16s ease,transform .16s ease!important;
+}
+#top-profile .top-quick-nav button>span{
+ width:34px!important;height:34px!important;flex:0 0 34px!important;
+ display:grid!important;place-items:center!important;border-radius:10px!important;
+ background:rgba(220,239,255,.085)!important;color:#9CC8E5!important;
+}
+#top-profile .top-quick-nav button>span svg{width:19px!important;height:19px!important}
+#top-profile .top-quick-nav button:hover{
+ background:rgba(104,165,207,.13)!important;border-color:rgba(138,190,224,.12)!important;
+ color:#fff!important;transform:translateX(2px)!important;
+}
+#top-profile .top-quick-nav button.active{
+ background:linear-gradient(100deg,#126FC2,#1687D2)!important;
+ border-color:rgba(115,190,245,.25)!important;color:#fff!important;
+ box-shadow:0 6px 16px rgba(0,93,171,.25),inset 3px 0 rgba(255,255,255,.38)!important;
+}
+#top-profile .top-quick-nav button.active>span{
+ background:rgba(255,255,255,.16)!important;color:#fff!important;
+}
+#top-profile .top-quick-nav button.top-nav-primary{
+ min-height:49px!important;margin:8px 0 10px!important;justify-content:flex-start!important;
+ border:1px solid rgba(111,204,255,.22)!important;
+ background:linear-gradient(100deg,#087BC6,#16A0D1)!important;color:#fff!important;
+ box-shadow:0 8px 20px rgba(0,123,198,.24)!important;font-weight:800!important;
+}
+#top-profile .top-quick-nav button.top-nav-primary>span{
+ background:rgba(255,255,255,.17)!important;color:#fff!important;
+}
+#top-profile .top-quick-nav button.nav-logout{
+ min-height:48px!important;margin-top:auto!important;padding-top:13px!important;
+ border:0!important;border-top:1px solid rgba(210,231,245,.13)!important;
+ border-radius:0!important;color:#E8AEB3!important;background:transparent!important;
+}
+#top-profile .top-quick-nav button.nav-logout>span{
+ background:rgba(222,94,105,.12)!important;color:#E69BA3!important;
+}
+#top-profile .top-profile-menu{
+ background:#17364F!important;border:1px solid rgba(255,255,255,.14)!important;
+ color:#fff!important;box-shadow:0 12px 30px rgba(0,0,0,.28)!important;
+}
+@media(max-width:900px){
+ :root{--mehrsa-sidebar-width:0px!important}
+ #top-profile{width:min(300px,88vw)!important;min-width:min(300px,88vw)!important;max-width:min(300px,88vw)!important}
+}
+</style>
 </body>
 </html>
 
