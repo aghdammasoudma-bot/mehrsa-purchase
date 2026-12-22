@@ -2,61 +2,75 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0B1020"><title>نمای کلی نگهداری و تعمیرات | O3OZONE</title>
+<meta name="theme-color" content="#F5F7F9">
+<title>خانه | سامانه عملیات فنی مهرسا</title>
 <style>
-@font-face{font-family:Vazirmatn;src:local("Vazirmatn"),local("Vazir")}*{box-sizing:border-box}
-:root{--bg:#0B1020;--card:#151C2E;--card2:#1A2238;--line:rgba(255,255,255,.07);--text:#F8FAFC;--muted:#94A3B8;--muted2:#64748B;--primary:#6C6CFF;--green:#4ADE80;--red:#F43F5E;--orange:#F97316;--blue:#3B82F6;--amber:#EAB308}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,Arial,sans-serif;font-size:13px;min-height:100vh}
-button{font:inherit;cursor:pointer;border:0;color:inherit}.app{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) 232px;direction:ltr}
-main{direction:rtl;padding:28px 30px 36px;min-width:0;max-width:1600px;width:100%;margin-inline:auto}
-aside{direction:rtl;position:sticky;top:0;height:100vh;overflow:auto;background:#10182A;border-left:1px solid var(--line);padding:24px 16px}
-.brand{display:flex;align-items:center;gap:11px;padding:2px 7px 27px}.brandmark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#7777ff,#5147cb);display:grid;place-items:center;font-size:19px;font-weight:800;box-shadow:0 8px 24px #5555ff33}.brandname{font-size:17px;font-weight:800;letter-spacing:.6px;direction:ltr}
-.navlabel{font-size:10px;color:#53617a;padding:10px 12px 8px}.nav{display:grid;gap:4px}.nav a{height:43px;padding:0 12px;display:flex;align-items:center;gap:12px;border-radius:10px;text-decoration:none;color:#9AA8BE;font-size:13px;transition:.18s}.nav a:hover{background:#ffffff0b;color:#fff}.nav a.active{background:var(--primary);color:white;box-shadow:0 6px 18px #6c6cff33}.ico{width:19px;height:19px;display:grid;place-items:center;flex:none}.ico svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.divider{height:1px;background:var(--line);margin:13px 4px}
-.header{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:24px}.heading h1{font-size:26px;line-height:1.5;margin:0 0 3px;font-weight:800}.heading p{margin:0;color:var(--muted);font-size:13px}.actions{display:flex;gap:10px;flex-wrap:wrap}.btn{height:40px;padding:0 15px;border-radius:10px;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:12px}.btn.secondary{background:#262F47;color:#DCE5F5;border:1px solid var(--line)}.btn.primary{background:var(--primary);box-shadow:0 6px 18px #6c6cff30}.btn:hover{filter:brightness(1.12)}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:18px}.kpi,.panel{background:linear-gradient(145deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px}.kpi{min-height:135px;padding:17px 19px;position:relative}.dots{position:absolute;left:15px;top:13px;color:#71809a;background:transparent;font-size:20px;line-height:1}.klabel{color:var(--muted);font-size:12px;max-width:85%;min-height:34px;line-height:1.7}.value{font-size:35px;font-weight:800;letter-spacing:-1px;line-height:1.25;margin-top:3px;direction:rtl}.unit{font-size:13px;color:var(--muted);font-weight:500;letter-spacing:0}.trend{font-size:11px;margin-top:5px;color:var(--green);display:flex;align-items:center;gap:5px}.trend.bad{color:var(--red)}
-.middle{display:grid;grid-template-columns:minmax(0,2.25fr) minmax(260px,1fr);gap:16px;margin-bottom:18px}.panel{padding:19px 21px;min-width:0}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.panel h2{font-size:15px;margin:0;font-weight:700}.subtle{color:var(--muted2);font-size:11px}.legend{display:flex;justify-content:center;gap:22px;margin:8px 0 0;color:#B9C4D6;font-size:11px}.legend span{display:flex;align-items:center;gap:7px}.swatch{width:18px;height:3px;border-radius:3px;display:inline-block}.chartwrap{height:265px;position:relative}.chartwrap svg{width:100%;height:100%;overflow:visible}.axistext{fill:#73829b;font-size:10px;font-family:Vazirmatn,Tahoma,sans-serif}.gridline{stroke:#ffffff0d;stroke-width:1}.piearea{height:200px;display:grid;place-items:center}.pie{width:156px;height:156px;border-radius:50%;background:conic-gradient(#E11D48 0 18%,#F97316 18% 53%,#3B82F6 53% 81%,#4ADE80 81% 100%);position:relative}.pie:after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--card)}.pielegend{display:grid;grid-template-columns:1fr 1fr;gap:12px 8px;padding:2px 4px 0}.pielegend span{display:flex;align-items:center;gap:8px;color:#B9C4D6;font-size:11px}.sq{width:9px;height:9px;border-radius:3px;display:inline-block}
-.tablepanel{padding:18px 21px 8px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th{text-align:right;color:var(--muted2);font-size:11px;font-weight:600;padding:12px 10px;border-bottom:1px solid var(--line)}td{padding:14px 10px;border-bottom:1px solid var(--line);font-size:12px;color:#D8E0ED}tr:last-child td{border-bottom:0}td.code{direction:ltr;text-align:right;font-weight:700;color:#B9C6DE;font-family:Arial,sans-serif}.pill{display:inline-block;padding:4px 11px;border-radius:30px;font-size:10px;font-weight:700}.critical{background:#E11D4833;color:#FDA4AF}.high{background:#F9731630;color:#FDBA74}.medium{background:#3B82F630;color:#93C5FD}.low{background:#4ADE8030;color:#86EFAC}
-.note{font-size:10px;color:#64748B;margin-top:14px;text-align:left;direction:ltr}
-dialog{border:1px solid var(--line);border-radius:16px;background:#182238;color:#fff;padding:22px;width:min(430px,calc(100% - 30px));box-shadow:0 25px 80px #0009}dialog::backdrop{background:#020617b8}dialog h3{margin:0 0 15px}dialog p{color:var(--muted);line-height:2}dialog .btn{margin-top:15px}
-@media(max-width:1200px){.middle{grid-template-columns:minmax(0,1.7fr) minmax(240px,1fr)}main{padding:23px}.kpis{gap:12px}}
-@media(max-width:1000px){.app{grid-template-columns:1fr}aside{position:relative;height:auto;display:flex;align-items:center;gap:16px;padding:10px 14px;overflow-x:auto;border-left:0;border-bottom:1px solid var(--line)}.brand{padding:0;flex:none}.brandmark{width:34px;height:34px}.navlabel,.divider{display:none}.nav{display:flex;gap:5px}.nav a{white-space:nowrap;height:37px;padding:0 10px}.nav a .ico{display:none}}
-@media(max-width:760px){main{padding:19px 14px}.header{align-items:flex-start;flex-direction:column}.heading h1{font-size:21px}.actions{width:100%}.btn{flex:1;justify-content:center}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kpi{padding:14px;min-height:128px}.value{font-size:29px}.middle{grid-template-columns:1fr}.chartwrap{height:235px}.panel{padding:16px}.piearea{height:180px}}
-@media(max-width:390px){.nav a{font-size:11px}.klabel{font-size:11px}.value{font-size:25px}}
-</style><style id="mehrsa-hide-duplicate-dashboard-sidebar-20261130">.app{grid-template-columns:minmax(0,1fr)!important}.app>aside{display:none!important}main{max-width:none!important;width:100%!important;margin:0!important}</style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#F5F7F9;color:#1D2D3E;font-family:"72","Segoe UI",Tahoma,Arial,sans-serif}
+body{font-size:13px;line-height:1.65}
+:root{--blue:#0A6ED1;--blue2:#0854A0;--text:#1D2D3E;--muted:#5B738B;--line:#D9E0E7;--white:#fff;--bg:#F5F7F9}
+main{max-width:1480px;margin:0 auto;padding:28px 30px 48px}
+.crumb{display:flex;align-items:center;gap:8px;color:#6A8298;font-size:11px;margin-bottom:18px}
+.crumb b{color:#24384B;font-weight:700}
+.welcome{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:25px}
+.eyebrow{color:#5B738B;font-size:11px;font-weight:700;margin-bottom:4px}
+h1{font-size:25px;line-height:1.5;margin:0;color:#1D2D3E;font-weight:700}
+.subtitle{margin:4px 0 0;color:#5B738B;font-size:13px}
+.today{background:#fff;border:1px solid var(--line);border-radius:7px;padding:9px 13px;color:#526A80;white-space:nowrap;font-size:11px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:27px 0 12px}
+.section-head h2{font-size:15px;margin:0;color:#24384B;font-weight:700}
+.section-head span{font-size:11px;color:#71879A}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tile{appearance:none;text-align:right;min-width:0;min-height:154px;padding:18px 18px 16px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--text);cursor:pointer;display:flex;flex-direction:column;align-items:stretch;gap:10px;transition:border-color .15s,box-shadow .15s,transform .15s}
+.tile:hover{border-color:#91BCE5;box-shadow:0 3px 12px rgba(10,110,209,.09);transform:translateY(-1px)}
+.tile-top{display:flex;align-items:center;justify-content:space-between}
+.icon{width:38px;height:38px;border-radius:8px;display:grid;place-items:center;background:#EAF3FC;color:var(--blue)}
+.icon svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.arrow{font-size:17px;color:#8AA0B3}
+.tile strong{font-size:14px;font-weight:700;color:#24384B}
+.tile p{font-size:11px;color:#61798D;line-height:1.8;margin:0;max-width:95%}
+.tile .tag{font-size:10px;color:#0A6ED1;background:#EFF6FC;border-radius:4px;padding:3px 7px;align-self:flex-start}
+.quick-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.quick{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.quick strong{font-size:12px;color:#24384B}
+.quick p{font-size:11px;color:#6A8298;margin:3px 0 0}
+.action{height:34px;padding:0 13px;border-radius:6px;border:1px solid #0A6ED1;background:#0A6ED1;color:#fff;font:600 11px inherit;cursor:pointer;white-space:nowrap}
+.action.secondary{background:#fff;color:#0A6ED1}
+.notice{margin-top:22px;padding:12px 15px;background:#EFF6FC;border:1px solid #D4E8F8;border-right:3px solid #0A6ED1;border-radius:6px;color:#46647F;font-size:11px;line-height:1.9}
+.footer{margin-top:32px;padding-top:13px;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:#8295A6;font-size:10px}
+@media(max-width:1000px){main{padding:22px 20px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){main{padding:17px 13px 35px}.welcome{flex-direction:column}.today{align-self:flex-start}.tiles,.quick-row{grid-template-columns:1fr}.tile{min-height:136px}h1{font-size:21px}.section-head{margin-top:22px}}
+</style>
 </head>
-<body><div class="app">
-<main id="capture">
-<header class="header"><div class="heading"><h1>نمای کلی نگهداری و تعمیرات</h1><p>وضعیت تجهیزات و عملکرد تیم در یک نگاه</p></div><div class="actions"><button class="btn secondary" id="download">⇩ دانلود تصویر</button><button class="btn primary" id="create">＋ ایجاد دستور کار</button></div></header>
-<section class="kpis">
-<article class="kpi"><button class="dots" aria-label="گزینه‌های کارت">⋯</button><div class="klabel">دستورکارهای باز</div><div class="value">۳۲</div><div class="trend bad">● ۳ مورد جدید امروز</div></article>
-<article class="kpi"><button class="dots" aria-label="گزینه‌های کارت">⋯</button><div class="klabel">MTTR (میانگین زمان تعمیر)</div><div class="value">۴٫۲ <span class="unit">ساعت</span></div><div class="trend">↘ ۸٪ نسبت به ماه قبل</div></article>
-<article class="kpi"><button class="dots" aria-label="گزینه‌های کارت">⋯</button><div class="klabel">MTBF (میانگین زمان بین خرابی‌ها)</div><div class="value">۲۱۲ <span class="unit">ساعت</span></div><div class="trend">↗ ۱۲٪ نسبت به ماه قبل</div></article>
-<article class="kpi"><button class="dots" aria-label="گزینه‌های کارت">⋯</button><div class="klabel">انطباق PM</div><div class="value">۹۴٪</div><div class="trend">✓ در حد هدف</div></article>
-</section>
-<section class="middle">
-<article class="panel"><div class="panelhead"><h2>روند MTTR و MTBF (۱۲ ماه گذشته)</h2><span class="subtle">۱۲ ماه</span></div><div class="chartwrap"><svg id="trend" viewBox="0 0 760 270" role="img" aria-label="نمودار روند MTTR و MTBF در دوازده ماه گذشته"></svg></div><div class="legend"><span><i class="swatch" style="background:#EAB308"></i>MTTR (ساعت)</span><span><i class="swatch" style="background:#3B82F6"></i>MTBF (ساعت)</span></div></article>
-<article class="panel"><div class="panelhead"><h2>دستورکارها بر اساس اولویت</h2></div><div class="piearea"><div class="pie" role="img" aria-label="بحرانی ۱۸ درصد، بالا ۳۵ درصد، متوسط ۲۸ درصد، پایین ۱۹ درصد"></div></div><div class="pielegend"><span><i class="sq" style="background:#E11D48"></i>بحرانی</span><span><i class="sq" style="background:#F97316"></i>بالا</span><span><i class="sq" style="background:#3B82F6"></i>متوسط</span><span><i class="sq" style="background:#4ADE80"></i>پایین</span></div></article>
-</section>
-<section class="panel tablepanel"><div class="panelhead"><h2>نگهداری پیشگیرانه پیش‌رو</h2><span class="subtle">۵ مورد نزدیک به سررسید</span></div><div class="tablewrap"><table><thead><tr><th>کد تجهیز</th><th>شرح کار</th><th>مسئول انجام</th><th>اولویت</th><th>تاریخ سررسید</th></tr></thead><tbody>
-<tr><td class="code"><bdi>CNC-004</bdi></td><td>روانکاری و بازرسی اسپیندل</td><td>عبدالله</td><td><span class="pill high">بالا</span></td><td>۱۷ تیر ۱۴۰۴</td></tr>
-<tr><td class="code"><bdi>Robot-012</bdi></td><td>گریس‌کاری یاتاقان‌های نوار نقاله</td><td>شهفیق</td><td><span class="pill medium">متوسط</span></td><td>۱۹ تیر ۱۴۰۴</td></tr>
-<tr><td class="code"><bdi>PMP-008</bdi></td><td>کنترل نشتی و بررسی آب‌بند پمپ</td><td>رضایی</td><td><span class="pill critical">بحرانی</span></td><td>۲۰ تیر ۱۴۰۴</td></tr>
-<tr><td class="code"><bdi>COMP-003</bdi></td><td>تعویض فیلتر هوای کمپرسور</td><td>محمدی</td><td><span class="pill low">پایین</span></td><td>۲۲ تیر ۱۴۰۴</td></tr>
-<tr><td class="code"><bdi>MTR-021</bdi></td><td>اندازه‌گیری ارتعاش و دمای یاتاقان</td><td>کریمی</td><td><span class="pill medium">متوسط</span></td><td>۲۴ تیر ۱۴۰۴</td></tr>
-</tbody></table></div></section><div class="note">O3OZONE · MAINTENANCE OVERVIEW · UI PREVIEW</div>
+<body>
+<main>
+ <div class="crumb"><span>سامانه عملیات فنی مهرسا</span><span>›</span><b>خانه</b></div>
+ <header class="welcome">
+  <div><div class="eyebrow">MEHRSA · TECHNICAL OPERATIONS</div><h1>مرکز عملیات فنی</h1><p class="subtitle">دسترسی یکپارچه به گردش‌کارها، درخواست‌ها و نگهداری تجهیزات</p></div>
+  <div class="today" id="today">محیط کاری مهرسا شیمی فرتاک</div>
+ </header>
+ <div class="section-head"><h2>دسترسی سریع</h2><span>انتخاب یک ماژول برای ادامه کار</span></div>
+ <section class="tiles">
+  <button class="tile" data-view="inbox"><div class="tile-top"><span class="icon"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 13h5l2 3h2l2-3h5"/></svg></span><span class="arrow">←</span></div><strong>صندوق ورودی</strong><p>مشاهده موارد ارجاع‌شده و اقدام‌های موردنیاز در گردش کار</p><span class="tag">پیگیری روزانه</span></button>
+  <button class="tile" data-view="all"><div class="tile-top"><span class="icon"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg></span><span class="arrow">←</span></div><strong>درخواست‌های فنی و خرید</strong><p>ثبت، بررسی و پیگیری درخواست‌ها در تمام مراحل تأیید و تأمین</p><span class="tag">گردش درخواست</span></button>
+  <button class="tile" data-view="work"><div class="tile-top"><span class="icon"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4l-3 3-3-3z"/></svg></span><span class="arrow">←</span></div><strong>مأموریت‌ها و عملیات</strong><p>مدیریت مأموریت‌های فنی، اقدامات اجرایی و گزارش انجام کار</p><span class="tag">عملیات اجرایی</span></button>
+  <button class="tile" data-view="cmms"><div class="tile-top"><span class="icon"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/></svg></span><span class="arrow">←</span></div><strong>تعمیرات و نگهداری</strong><p>دسترسی به اطلاعات تجهیزات و ماژول مدیریت نگهداری و تعمیرات</p><span class="tag">CMMS</span></button>
+  <button class="tile" data-view="control"><div class="tile-top"><span class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></svg></span><span class="arrow">←</span></div><strong>مرکز کنترل</strong><p>نمای مدیریتی وضعیت درخواست‌ها، اولویت‌ها و شاخص‌های سامانه</p><span class="tag">گزارش مدیریتی</span></button>
+  <button class="tile" data-action="new"><div class="tile-top"><span class="icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span class="arrow">←</span></div><strong>ثبت درخواست جدید</strong><p>ایجاد درخواست فنی یا خرید و ارسال آن به مسیر بررسی</p><span class="tag">ایجاد مورد جدید</span></button>
+ </section>
+ <div class="section-head"><h2>اقدام‌های سریع</h2><span>میان‌برهای پرکاربرد</span></div>
+ <section class="quick-row">
+  <div class="quick"><div><strong>ثبت درخواست فنی</strong><p>شروع یک درخواست جدید در سامانه</p></div><button class="action" data-action="new">ثبت درخواست</button></div>
+  <div class="quick"><div><strong>مشاهده درخواست‌ها</strong><p>بررسی وضعیت و سوابق درخواست‌ها</p></div><button class="action secondary" data-view="all">مشاهده فهرست</button></div>
+ </section>
+ <div class="notice">این صفحه فقط نقطه ورود به ماژول‌های فعال سامانه است. آمار و وضعیت‌های عملیاتی در صفحات مربوطه از داده‌های سامانه نمایش داده می‌شوند؛ در این صفحه عدد یا شاخص نمونه و غیرواقعی درج نشده است.</div>
+ <footer class="footer"><span>سامانه عملیات فنی مهرسا</span><span>محیط سازمانی · نسخه وب</span></footer>
 </main>
-<aside><div class="brand"><div class="brandmark">✣</div><div class="brandname">O3OZONE</div></div><div><div class="navlabel">منوی اصلی</div><nav class="nav" aria-label="منوی اصلی">
-<a class="active" href="#" aria-current="page"><i class="ico">⌂</i>خانه</a><a href="#" title="به‌زودی"><i class="ico">▦</i>نمای زنده کارخانه</a><a href="#" title="به‌زودی"><i class="ico">▤</i>مدیریت دستور تولید</a><a href="#" title="به‌زودی"><i class="ico">◉</i>نگهداری خودگردان</a><a href="#" title="به‌زودی"><i class="ico">⚙</i>نگهداری پیشرونده</a><div class="divider"></div><a href="#" title="به‌زودی">مدیریت کیفیت</a><a href="#" title="به‌زودی">مدیریت انبار</a><a href="#" title="به‌زودی">مدیریت KPI</a><a href="#" title="به‌زودی">مدیریت عملکرد</a><a href="#" title="به‌زودی">تحلیل اتلاف</a><a href="#" title="به‌زودی">ردیابی</a><a href="#" title="به‌زودی">مدیریت TDC</a><a href="#" title="به‌زودی">برنامه اقدام کلی</a><a href="#" title="به‌زودی">مدیریت مستندات</a><a href="#" title="به‌زودی">مدیریت ممیزی</a><a href="#" title="به‌زودی">تحلیل پیشرفته</a></nav></div></aside></div>
-<dialog id="workModal"><h3>ایجاد دستور کار</h3><p>این نسخه، پیش‌نمایش مستقل طراحی صفحه خانه است. فرم ثبت دستور کار پس از اتصال به ساختار واقعی تجهیزات و نقش‌های سامانه فعال می‌شود.</p><button class="btn primary" id="closeModal">متوجه شدم</button></dialog>
 <script>
-(()=>{const svg=document.getElementById('trend'),months=['دی','بهمن','اسفند','فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر'],mttr=[6.4,5.9,6.1,5.2,5.6,4.9,5.1,4.8,4.5,4.6,4.3,4.2],mtbf=[145,152,148,165,171,180,174,190,198,205,208,212],x=i=>54+i*61,y1=v=>218-v/8*170,y2=v=>218-v/240*170;
-let s='';[0,2,4,6,8].forEach(v=>{let y=y1(v);s+=`<line class="gridline" x1="48" y1="${y}" x2="724" y2="${y}"/><text class="axistext" x="35" y="${y+4}" text-anchor="end" fill="#EAB308">${['۰','۲','۴','۶','۸'][v/2]}</text>`});[0,60,120,180,240].forEach(v=>{let y=y2(v);s+=`<text class="axistext" x="735" y="${y+4}" text-anchor="start" fill="#3B82F6">${['۰','۶۰','۱۲۰','۱۸۰','۲۴۰'][v/60]}</text>`});
-months.forEach((m,i)=>s+=`<text class="axistext" x="${x(i)}" y="246" text-anchor="middle">${m}</text>`);
-const path=(a,fn)=>a.map((v,i)=>(i?'L':'M')+x(i)+','+fn(v)).join(' ');s+=`<path d="${path(mtbf,y2)}" fill="none" stroke="#3B82F6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="${path(mttr,y1)}" fill="none" stroke="#EAB308" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
-mtbf.forEach((v,i)=>s+=`<circle cx="${x(i)}" cy="${y2(v)}" r="3.7" fill="#3B82F6" stroke="#151C2E" stroke-width="2"/>`);mttr.forEach((v,i)=>s+=`<circle cx="${x(i)}" cy="${y1(v)}" r="3.7" fill="#EAB308" stroke="#151C2E" stroke-width="2"/>`);svg.innerHTML=s;
-document.getElementById('create').addEventListener('click',()=>parent.postMessage({type:'mehrsa:navigate',view:'work'},'*'));
-document.querySelectorAll('aside .nav a').forEach((a,i)=>{a.addEventListener('click',e=>{e.preventDefault();if(i===0)parent.postMessage({type:'mehrsa:navigate',view:'home'},'*');else if(i===1)parent.postMessage({type:'mehrsa:navigate',view:'cmms'},'*');else if(i===2)parent.postMessage({type:'mehrsa:navigate',view:'work'},'*');});});
-const logout=document.createElement('button');logout.type='button';logout.textContent='خروج از سامانه';logout.style.cssText='width:100%;margin-top:20px;padding:11px;border:1px solid rgba(255,255,255,.12);border-radius:10px;background:transparent;color:#94A3B8;font:inherit;cursor:pointer';logout.addEventListener('click',()=>parent.postMessage({type:'mehrsa:logout'},'*'));document.querySelector('aside').appendChild(logout);document.getElementById('closeModal').addEventListener('click',()=>document.getElementById('workModal').close());
-document.getElementById('download').addEventListener('click',async()=>{const el=document.getElementById('capture'),w=1440,h=Math.ceil(el.scrollHeight*1440/el.scrollWidth),clone=el.cloneNode(true);clone.querySelectorAll('button').forEach(b=>b.remove());const css=[...document.querySelectorAll('style')].map(x=>x.textContent).join('\\n');const markup=new XMLSerializer().serializeToString(clone);const svgImage='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'"><foreignObject width="100%" height="100%"><div xmlns="http://www.w3.org/1999/xhtml"><style>'+css+'</style><div style="width:1380px;padding:30px;background:#0B1020;color:#F8FAFC;font-family:Tahoma,Arial,sans-serif">'+markup+'</div></div></foreignObject></svg>';const blob=new Blob([svgImage],{type:'image/svg+xml;charset=utf-8'}),url=URL.createObjectURL(blob),img=new Image();img.onload=()=>{const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d');ctx.fillStyle='#0B1020';ctx.fillRect(0,0,w,h);ctx.drawImage(img,0,0,w,h);URL.revokeObjectURL(url);canvas.toBlob(png=>{const a=document.createElement('a');a.href=URL.createObjectURL(png);a.download='O3OZONE-maintenance-dashboard.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);},'image/png');};img.onerror=()=>{URL.revokeObjectURL(url);alert('مرورگر نتوانست تصویر را تولید کند؛ از چاپ مرورگر استفاده کنید.');};img.src=url;});
+(()=> {
+ const send=(message)=>parent.postMessage(message,location.origin);
+ document.querySelectorAll('[data-view]').forEach(el=>el.addEventListener('click',()=>send({type:'mehrsa:navigate',view:el.dataset.view})));
+ document.querySelectorAll('[data-action="new"]').forEach(el=>el.addEventListener('click',()=>send({type:'mehrsa:new-request'})));
+ const d=new Date();document.getElementById('today').textContent='محیط کاری مهرسا شیمی فرتاک · '+new Intl.DateTimeFormat('fa-IR',{dateStyle:'full'}).format(d);
 })();
-</script></body></html>
+</script>
+</body></html>

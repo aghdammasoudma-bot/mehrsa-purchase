@@ -1356,6 +1356,7 @@ body{background:var(--m-bg)!important;color:var(--m-ink)!important;font-family:"
 <!-- TOP BAR -->
 <div class="top" id="topbar" style="display:none">
   <div class="topbar-head">
+    <button class="fiori-mobile-menu" type="button" aria-label="باز کردن منوی اصلی" onclick="toggleProfileMenu(event)">☰</button>
     <div class="topbar-brand">
       <div class="h1">سامانه عملیات فنی مهرسا</div>
       <div class="top-sub">مدیریت درخواست‌های فنی و خرید</div>
@@ -5399,3 +5400,160 @@ body.home-dashboard-active #mehrsa-home-dashboard iframe{width:100%!important;he
 }
 </style>
 
+
+<style id="mehrsa-sap-fiori-industrial-shell-20261222">
+/* SAP Fiori-inspired application shell. Presentation-only; existing workflows remain intact. */
+:root{
+ --fiori-blue:#0A6ED1;--fiori-blue-dark:#0854A0;--fiori-text:#1D2D3E;
+ --fiori-muted:#5B738B;--fiori-border:#D9E0E7;--fiori-bg:#F5F7F9;
+ --fiori-panel:#FFFFFF;--mehrsa-sidebar-width:264px;
+ color-scheme:light;
+}
+html,body{background:var(--fiori-bg)!important;color:var(--fiori-text)!important}
+body{font-family:"72","Segoe UI",Tahoma,Arial,sans-serif!important;line-height:1.5!important}
+.management-hero.has-profile-nav{display:block!important;position:relative!important;margin:0!important;padding:0!important;max-width:none!important;width:auto!important}
+.management-hero.has-profile-nav>img.hero-industrial,
+.management-hero.has-profile-nav>.hero-caption{display:none!important}
+.management-hero.has-profile-nav>.top-profile{
+ position:fixed!important;z-index:1500!important;top:0!important;bottom:0!important;
+ left:0!important;right:auto!important;width:var(--mehrsa-sidebar-width)!important;
+ min-width:var(--mehrsa-sidebar-width)!important;max-width:var(--mehrsa-sidebar-width)!important;
+ height:100vh!important;height:100dvh!important;min-height:100vh!important;max-height:100vh!important;
+ margin:0!important;padding:18px 14px 20px!important;box-sizing:border-box!important;
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:15px!important;
+ overflow-y:auto!important;overflow-x:hidden!important;transform:none!important;visibility:visible!important;
+ border:0!important;border-right:1px solid #263F59!important;border-radius:0!important;
+ background:#142B42!important;box-shadow:2px 0 12px rgba(18,43,66,.10)!important;color:#F7F9FB!important;
+}
+.management-hero.has-profile-nav>.top-profile:before{
+ content:"MEHRSA  |  OPERATIONS";display:block;direction:ltr;text-align:left;
+ color:#AFC6DA;font-size:10px;font-weight:700;letter-spacing:1.25px;
+ padding:5px 8px 14px;border-bottom:1px solid rgba(255,255,255,.12);
+}
+.management-hero.has-profile-nav>.top-profile .top-profile-trigger{
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:11px!important;
+ width:100%!important;min-height:68px!important;padding:10px!important;
+ border:1px solid rgba(255,255,255,.12)!important;border-radius:8px!important;
+ background:#1D3B57!important;color:#fff!important;text-align:right!important;
+}
+.management-hero.has-profile-nav>.top-profile .top-profile-avatar{
+ width:38px!important;height:38px!important;flex:0 0 38px!important;border-radius:50%!important;
+ display:grid!important;place-items:center!important;background:#DCEEFF!important;color:#0A6ED1!important;
+ font-size:14px!important;font-weight:800!important;border:0!important;
+}
+.management-hero.has-profile-nav>.top-profile .top-profile-identity{display:flex!important;flex-direction:column!important;align-items:flex-start!important;min-width:0!important;gap:3px!important}
+.management-hero.has-profile-nav>.top-profile .top-profile-identity strong{color:#fff!important;font-size:12px!important;font-weight:700!important}
+.management-hero.has-profile-nav>.top-profile .top-profile-identity small{color:#B9CAD8!important;font-size:10px!important}
+.management-hero.has-profile-nav>.top-profile .top-profile-chevron{margin-right:auto!important;color:#B9CAD8!important}
+.management-hero.has-profile-nav>.top-profile>.top-quick-nav{
+ display:flex!important;position:static!important;flex:1 1 auto!important;flex-direction:column!important;
+ align-items:stretch!important;justify-content:flex-start!important;width:100%!important;max-height:none!important;
+ overflow:visible!important;gap:4px!important;padding:15px 0!important;margin:0!important;
+ border-top:0!important;border-bottom:0!important;
+}
+.management-hero.has-profile-nav>.top-profile>.top-quick-nav:before{
+ content:"منوی اصلی";display:block;color:#8EA6BB;font-size:10px;font-weight:700;
+ padding:0 11px 7px;
+}
+.management-hero.has-profile-nav>.top-profile>.top-quick-nav button{
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:11px!important;
+ width:100%!important;min-width:0!important;min-height:41px!important;height:auto!important;
+ padding:8px 11px!important;border:1px solid transparent!important;border-radius:6px!important;
+ background:transparent!important;color:#D5E0E9!important;font-size:12px!important;font-weight:600!important;
+ text-align:right!important;white-space:normal!important;box-shadow:none!important;
+}
+.management-hero.has-profile-nav>.top-profile>.top-quick-nav button>span{
+ display:grid!important;place-items:center!important;flex:0 0 22px!important;width:22px!important;height:22px!important;
+ color:#AFC7D9!important;background:transparent!important;border:0!important;
+}
+.management-hero.has-profile-nav>.top-profile>.top-quick-nav button:hover{
+ background:#244761!important;color:#fff!important;
+}
+.management-hero.has-profile-nav>.top-profile>.top-quick-nav button.active{
+ background:#0A6ED1!important;border-color:#0A6ED1!important;color:#fff!important;
+}
+.management-hero.has-profile-nav>.top-profile>.top-quick-nav button.active>span{color:#fff!important}
+.management-hero.has-profile-nav>.top-profile>.top-quick-nav button.top-nav-primary{
+ order:0;margin:7px 0 8px!important;justify-content:center!important;min-height:43px!important;
+ background:#0A6ED1!important;border-color:#0A6ED1!important;color:#fff!important;
+}
+.management-hero.has-profile-nav>.top-profile>.top-quick-nav button.nav-logout{
+ margin-top:auto!important;border-top:1px solid rgba(255,255,255,.12)!important;
+ border-radius:0!important;padding-top:14px!important;color:#F2B8B5!important;
+}
+#topbar.top{
+ position:sticky!important;top:0!important;z-index:300!important;
+ width:auto!important;margin:0 0 0 var(--mehrsa-sidebar-width)!important;
+ min-height:58px!important;height:58px!important;padding:0 26px!important;
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;
+ background:#fff!important;border:0!important;border-bottom:1px solid var(--fiori-border)!important;
+ box-shadow:0 1px 3px rgba(0,0,0,.035)!important;
+}
+#topbar .topbar-head{display:flex!important;align-items:center!important;width:100%!important;gap:14px!important}
+#topbar .topbar-brand .h1{font-size:15px!important;font-weight:700!important;color:#24384B!important}
+#topbar .top-sub{font-size:10px!important;color:#6A8298!important}
+.fiori-mobile-menu{display:none!important;background:transparent!important;color:#34536B!important;font-size:22px!important;padding:5px 8px!important}
+#main-content.content{
+ width:auto!important;max-width:none!important;margin:0 0 0 var(--mehrsa-sidebar-width)!important;
+ padding:20px 26px 44px!important;box-sizing:border-box!important;background:var(--fiori-bg)!important;
+}
+body.home-dashboard-active #topbar{display:none!important}
+body.home-dashboard-active #main-content.content{
+ width:auto!important;max-width:none!important;margin:0 0 0 var(--mehrsa-sidebar-width)!important;
+ padding:0!important;background:var(--fiori-bg)!important;
+}
+#mehrsa-home-dashboard{background:var(--fiori-bg)!important;min-height:100vh!important;overflow:visible!important}
+#mehrsa-home-dashboard iframe{height:calc(100vh - 0px)!important;min-height:760px!important;background:var(--fiori-bg)!important}
+.top-profile-menu{z-index:2000!important}
+.pipeline{background:#fff!important;border-bottom:1px solid var(--fiori-border)!important;box-shadow:none!important}
+.pipe-step{color:#526A80!important;font-weight:600!important}
+.pipe-step.active{color:var(--fiori-blue)!important;background:#EFF6FC!important;border-bottom:2px solid var(--fiori-blue)!important}
+.content .stitle{color:#3C5368!important;font-size:12px!important;font-weight:700!important}
+.kpi,.req-card,.request-detail-column,.request-table-wrap{
+ background:#fff!important;border:1px solid var(--fiori-border)!important;border-radius:8px!important;
+ box-shadow:0 1px 2px rgba(0,0,0,.035)!important;transform:none!important;
+}
+.req-card:after,.kpi:after{display:none!important}
+.req-card:hover{transform:none!important;box-shadow:0 2px 7px rgba(0,0,0,.07)!important}
+.kpi:before{background:var(--fiori-blue)!important;box-shadow:none!important}
+.kpi-n{color:#1D2D3E!important;text-shadow:none!important}
+.kpi-l{color:#5B738B!important}
+.btn-primary,.fab{background:var(--fiori-blue)!important;box-shadow:none!important}
+.btn-primary:hover{background:var(--fiori-blue-dark)!important}
+.btn{border-radius:6px!important;font-weight:600!important}
+.btn-ghost{background:#fff!important;border:1px solid #B8C7D5!important;color:#34495E!important}
+.field input,.field select,.field textarea,.comment-box textarea{border-radius:6px!important;border-color:#B8C7D5!important;background:#fff!important}
+@media(max-width:900px){
+ :root{--mehrsa-sidebar-width:0px}
+ .management-hero.has-profile-nav>.top-profile{
+  left:0!important;right:auto!important;top:0!important;bottom:0!important;
+  width:min(286px,86vw)!important;min-width:min(286px,86vw)!important;max-width:min(286px,86vw)!important;
+  height:100dvh!important;max-height:100dvh!important;z-index:1800!important;
+  transform:translateX(-105%)!important;transition:transform .22s ease!important;
+  box-shadow:5px 0 24px rgba(0,0,0,.22)!important;
+ }
+ .management-hero.has-profile-nav>.top-profile.nav-open{transform:translateX(0)!important}
+ #topbar.top{margin-left:0!important;padding:0 14px!important}
+ #main-content.content{margin:0!important;padding:14px 14px 90px!important}
+ body.home-dashboard-active #main-content.content{margin:0!important;padding:0!important}
+ #mehrsa-home-dashboard iframe{min-height:100vh!important}
+ .fiori-mobile-menu{display:inline-flex!important;align-items:center!important;justify-content:center!important}
+}
+@media(max-width:700px){
+ .request-workspace{grid-template-columns:1fr!important}
+ #main-content.content{padding:12px 10px 88px!important}
+ .pipeline{overflow-x:auto!important}
+}
+@media print{
+ .management-hero.has-profile-nav>.top-profile{display:none!important}
+ #topbar.top{margin:0!important}
+ #main-content.content{margin:0!important;padding:0!important}
+}
+</style>
+
+<script id="mehrsa-fiori-home-actions-20261222">
+window.addEventListener("message",function(event){
+  if(event.source!==document.getElementById("mehrsa-home-dashboard-frame")?.contentWindow)return;
+  if(event.data?.type==="mehrsa:new-request" && typeof openNewRequest==="function")openNewRequest();
+});
+</script>
