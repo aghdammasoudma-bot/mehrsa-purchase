@@ -2582,10 +2582,39 @@ function printSection(elementId,title){
  heading.className="mehrsa-print-heading";
  heading.textContent=String(title||"گزارش فنی");
  root.appendChild(heading);
- const copy=source.cloneNode(true);
- copy.removeAttribute("id");
- copy.querySelectorAll(".print-toolbar,button,.actions,.fab,.no-print,.request-ops").forEach(el=>el.remove());
- root.appendChild(copy);
+
+ if(elementId==="req-list"){
+  const all=Array.isArray(requests)?requests:[];
+  const getNumber=r=>{const m=String(r.id||"").match(/(\d+)$/);return m?Number(m[1]):-1;};
+  const printRows=all.filter(r=>getNumber(r)>=10).sort((a,b)=>getNumber(a)-getNumber(b));
+  if(!printRows.length){alert("درخواستی از PR-010 به بعد برای چاپ وجود ندارد.");return;}
+  const table=document.createElement("table");
+  table.className="mehrsa-print-table";
+  const thead=document.createElement("thead");
+  const headRow=document.createElement("tr");
+  ["ردیف","شماره PR","شرح درخواست","وضعیت","تاریخ ثبت"].forEach(label=>{
+   const th=document.createElement("th");th.textContent=label;headRow.appendChild(th);
+  });
+  thead.appendChild(headRow);table.appendChild(thead);
+  const tbody=document.createElement("tbody");
+  printRows.forEach((r,index)=>{
+   const tr=document.createElement("tr");
+   [String(index+1),String(r.id||"—"),String(r.title||"—"),String(statusLabel(r.status)||"—"),String(r.date||"—")].forEach(value=>{
+    const td=document.createElement("td");td.textContent=value;tr.appendChild(td);
+   });
+   tbody.appendChild(tr);
+  });
+  table.appendChild(tbody);root.appendChild(table);
+  const note=document.createElement("div");
+  note.className="mehrsa-print-count";
+  note.textContent="تعداد درخواست‌ها: "+printRows.length;
+  root.appendChild(note);
+ }else{
+  const copy=source.cloneNode(true);
+  copy.removeAttribute("id");
+  copy.querySelectorAll(".print-toolbar,button,.actions,.fab,.no-print,.request-ops").forEach(el=>el.remove());
+  root.appendChild(copy);
+ }
  document.body.appendChild(root);
  const cleanup=()=>{
   const node=document.getElementById("mehrsa-print-root");
@@ -4117,20 +4146,20 @@ body.home-dashboard-active #main-content.mx-content{margin-left:260px!important;
 }
 @media(min-width:901px){.mx-sidebar{transform:none}.mx-sidebar.mx-collapsed{transform:translateX(-100%)}body.mx-sidebar-collapsed #main-content.mx-content{margin-left:0!important}body.mx-sidebar-collapsed #topbar{margin-left:0!important}}
 </style>
-<style id="mehrsa-print-only-list-v2">
+<style id="mehrsa-print-only-list-v3">
 #mehrsa-print-root{display:none}
-@page{size:A4 landscape;margin:10mm}
+@page{size:A4 landscape;margin:12mm}
 @media print{
  html,body{width:100%!important;min-height:0!important;margin:0!important;padding:0!important;background:#fff!important;overflow:visible!important}
  body>*:not(#mehrsa-print-root){display:none!important}
  #mehrsa-print-root{display:block!important;position:static!important;width:100%!important;margin:0!important;padding:0!important;border:0!important;background:#fff!important;color:#111!important;direction:rtl!important;font-family:Vazirmatn,Tahoma,sans-serif!important}
- #mehrsa-print-root .mehrsa-print-heading{display:block!important;margin:0 0 10mm!important;padding:0 0 4mm!important;border-bottom:1px solid #bbb!important;font-size:15pt!important;color:#111!important;text-align:right!important}
- #mehrsa-print-root .request-table-wrap{width:100%!important;max-width:none!important;overflow:visible!important;border:0!important;box-shadow:none!important}
- #mehrsa-print-root .request-table{width:100%!important;min-width:0!important;border-collapse:collapse!important;table-layout:auto!important;font-size:9pt!important}
- #mehrsa-print-root .request-table thead{display:table-header-group!important}
- #mehrsa-print-root .request-table tr,#mehrsa-print-root .req-card{break-inside:avoid!important;page-break-inside:avoid!important}
- #mehrsa-print-root .request-table th,#mehrsa-print-root .request-table td{padding:5px 7px!important;font-size:8.5pt!important;color:#111!important;border:1px solid #ccc!important}
- #mehrsa-print-root .req-card{box-shadow:none!important;break-inside:avoid!important;page-break-inside:avoid!important}
+ #mehrsa-print-root .mehrsa-print-heading{display:block!important;margin:0 0 8mm!important;padding:0 0 4mm!important;border-bottom:1px solid #bbb!important;font-size:16pt!important;color:#111!important;text-align:right!important}
+ #mehrsa-print-root .mehrsa-print-table{display:table!important;width:100%!important;border-collapse:collapse!important;table-layout:auto!important;font-size:10pt!important;direction:rtl!important}
+ #mehrsa-print-root .mehrsa-print-table thead{display:table-header-group!important}
+ #mehrsa-print-root .mehrsa-print-table th{background:#eef2f5!important;font-weight:700!important}
+ #mehrsa-print-root .mehrsa-print-table th,#mehrsa-print-root .mehrsa-print-table td{border:1px solid #aeb7c1!important;padding:8px 10px!important;text-align:right!important;vertical-align:middle!important;color:#111!important}
+ #mehrsa-print-root .mehrsa-print-table tr{break-inside:avoid!important;page-break-inside:avoid!important}
+ #mehrsa-print-root .mehrsa-print-count{margin-top:6mm;font-size:10pt!important;font-weight:700!important;text-align:left!important}
  #mehrsa-print-root *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
 }
 </style>
