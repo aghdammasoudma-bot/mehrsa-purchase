@@ -1418,6 +1418,24 @@ function toggleSidebar(event){
   document.body.classList.toggle("mx-sidebar-collapsed",!mobile&&!opening);
   if(trigger)trigger.setAttribute("aria-expanded",String(opening));
 }
+document.addEventListener("click",function(event){
+  const sidebar=document.getElementById("management-hero");
+  const trigger=document.querySelector(".fiori-mobile-menu");
+  if(!document.body.classList.contains("mx-drawer-open"))return;
+  if(sidebar&&sidebar.contains(event.target))return;
+  if(trigger&&trigger.contains(event.target))return;
+  if(sidebar)sidebar.classList.remove("mx-open");
+  document.body.classList.remove("mx-drawer-open");
+  if(trigger)trigger.setAttribute("aria-expanded","false");
+});
+document.addEventListener("keydown",function(event){
+  if(event.key!=="Escape"||!document.body.classList.contains("mx-drawer-open"))return;
+  const sidebar=document.getElementById("management-hero");
+  const trigger=document.querySelector(".fiori-mobile-menu");
+  if(sidebar)sidebar.classList.remove("mx-open");
+  document.body.classList.remove("mx-drawer-open");
+  if(trigger)trigger.setAttribute("aria-expanded","false");
+});
 function toggleProfileMenu(event){
   if(event) event.stopPropagation();
   const menu=document.getElementById("top-profile-menu");
