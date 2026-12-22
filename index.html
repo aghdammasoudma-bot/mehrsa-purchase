@@ -1210,6 +1210,132 @@ body.home-dashboard-active #main-content>.request-workspace{display:none!importa
  window.addEventListener('load',apply,{once:true});
 })();
 </script>
+
+<style id="mehrsa-enterprise-design-v2">
+/* MEHRSA — enterprise visual system; presentation only */
+:root{
+ --m-navy:#10243a;--m-navy2:#172f49;--m-teal:#16847f;--m-teal2:#20aaa0;
+ --m-ink:#172b3a;--m-muted:#718392;--m-line:#e3eaee;--m-bg:#f4f7f8;
+}
+body{background:var(--m-bg)!important;color:var(--m-ink)!important;font-family:"Vazirmatn","Segoe UI",Tahoma,Arial,sans-serif!important}
+[hidden]{display:none!important}
+/* Login: a separate, focused authentication experience */
+.role-screen{
+ position:fixed!important;inset:0!important;z-index:9000!important;display:flex!important;
+ align-items:center!important;justify-content:center!important;overflow:auto!important;
+ padding:36px 22px!important;gap:0!important;
+ background:
+ radial-gradient(ellipse at 14% 18%,rgba(36,181,168,.22),transparent 34%),
+ radial-gradient(ellipse at 88% 82%,rgba(54,112,151,.28),transparent 38%),
+ linear-gradient(135deg,#0b1c2c 0%,#102b40 52%,#123c4a 100%)!important;
+}
+.role-screen:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;
+ background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);
+ background-size:46px 46px;mask-image:linear-gradient(110deg,#000,transparent 75%)}
+.role-screen:after{content:"MEHRSA  /  TECHNICAL OPERATIONS";position:absolute;bottom:25px;left:30px;
+ color:rgba(221,241,244,.42);font-size:10px;letter-spacing:2.2px;direction:ltr;font-weight:700}
+.role-screen h2{position:relative;color:#f7fbfc!important;font-size:clamp(22px,3vw,30px)!important;
+ font-weight:800!important;letter-spacing:-.5px;margin:0 0 7px!important;text-align:center}
+.role-screen p{position:relative;color:#a9c5ce!important;font-size:13px!important;margin:0 0 25px!important}
+#auth-box{
+ position:relative!important;width:min(430px,94vw)!important;margin:0 auto!important;padding:30px!important;
+ text-align:right!important;background:rgba(255,255,255,.97)!important;color:#172b3a!important;
+ border:1px solid rgba(255,255,255,.65)!important;border-radius:22px!important;
+ box-shadow:0 28px 90px rgba(0,0,0,.32)!important;backdrop-filter:blur(16px)
+}
+#auth-box:before{content:"ورود امن به محیط کاری";display:block;color:#172b3a;font-size:17px;font-weight:800;margin-bottom:5px}
+#auth-box:after{content:"با حساب سازمانی خود وارد سامانه شوید.";display:block;color:#7b8c97;font-size:11px;margin-bottom:20px}
+#auth-box label{color:#405766!important;font-size:11px!important;font-weight:750!important;margin:12px 0 7px!important}
+#auth-email,#auth-password{
+ width:100%!important;height:48px!important;padding:0 14px!important;border-radius:11px!important;
+ background:#f7fafb!important;border:1px solid #dbe5e9!important;color:#1b3442!important;
+ font-size:13px!important;direction:ltr!important;text-align:left!important;outline:none!important;
+ transition:border-color .18s,box-shadow .18s,background .18s
+}
+#auth-email:focus,#auth-password:focus{background:#fff!important;border-color:#16847f!important;box-shadow:0 0 0 4px rgba(32,170,160,.13)!important}
+#auth-box button{height:49px!important;margin-top:14px!important;border-radius:11px!important;
+ background:linear-gradient(105deg,#126c70,#1b9a91)!important;color:#fff!important;font-size:13px!important;
+ font-weight:800!important;box-shadow:0 8px 18px rgba(22,132,127,.22)!important}
+#auth-box button:hover{filter:brightness(1.07)}
+#auth-msg{color:#6b7d88!important;font-size:10.5px!important;margin-top:14px!important;line-height:1.9!important}
+#topbar{background:#fff!important;border-bottom:1px solid #e7edf0!important;box-shadow:0 2px 10px rgba(18,44,61,.035)!important}
+#topbar .topbar-brand .h1{font-size:15px!important;font-weight:800!important;color:#1b3442!important}
+#topbar .top-sub{color:#81919b!important}
+/* One premium, persistent right navigation rail */
+@media(min-width:701px){
+ #management-hero.has-profile-nav>.top-profile{
+  width:272px!important;min-width:272px!important;max-width:272px!important;
+  padding:25px 17px 18px!important;gap:15px!important;
+  background:linear-gradient(165deg,#10263b 0%,#15364a 58%,#10283b 100%)!important;
+  border-left:1px solid rgba(255,255,255,.08)!important;
+  box-shadow:-12px 0 34px rgba(12,35,50,.13)!important
+ }
+ #management-hero.has-profile-nav>.top-profile:before{
+  content:"MEHRSA";display:block;direction:ltr;text-align:left;color:#f2fbfc;
+  font-size:20px;font-weight:900;letter-spacing:2.2px;padding:3px 8px 20px;
+  border-bottom:1px solid rgba(255,255,255,.10);margin-bottom:2px
+ }
+ #management-hero.has-profile-nav>.top-profile:after{
+  content:"سامانه مدیریت عملیات فنی";display:block;order:0;color:#8faeb9;font-size:10px;
+  margin-top:-18px;padding:0 9px 15px;border-bottom:1px solid rgba(255,255,255,.09)
+ }
+ #management-hero.has-profile-nav>.top-profile>.top-profile-trigger{
+  order:1!important;display:flex!important;align-items:center!important;gap:11px!important;
+  width:100%!important;padding:12px!important;border-radius:13px!important;
+  border:1px solid rgba(255,255,255,.10)!important;background:rgba(255,255,255,.055)!important;
+  color:#fff!important;text-align:right!important
+ }
+ .top-profile-avatar{width:42px!important;height:42px!important;flex:0 0 42px!important;
+  display:grid!important;place-items:center!important;border-radius:13px!important;
+  background:linear-gradient(145deg,#1a9c94,#216b80)!important;color:white!important;font-size:17px!important;font-weight:800!important}
+ .top-profile-identity strong{display:block!important;color:#f3f8fa!important;font-size:12px!important}
+ .top-profile-identity small{display:block!important;color:#9db7c1!important;font-size:10px!important;margin-top:3px}
+ .top-profile-chevron{margin-right:auto!important;color:#9db7c1!important}
+ #management-hero.has-profile-nav>.top-profile>.top-quick-nav{
+  order:2!important;display:flex!important;gap:6px!important;padding:18px 0!important;
+  border-top:0!important;border-bottom:0!important;overflow:visible!important
+ }
+ #management-hero.has-profile-nav>.top-profile>.top-quick-nav:before{
+  content:"فضای کاری";display:block;color:#7696a3;font-size:10px;font-weight:800;
+  padding:0 12px 7px;letter-spacing:.3px
+ }
+ #management-hero.has-profile-nav>.top-profile>.top-quick-nav button{
+  min-height:47px!important;padding:8px 11px!important;border-radius:11px!important;
+  color:#c3d4dc!important;font-size:12px!important;font-weight:650!important;
+  border:1px solid transparent!important;background:transparent!important;gap:12px!important
+ }
+ #management-hero.has-profile-nav>.top-profile>.top-quick-nav button>span{
+  width:32px!important;height:32px!important;flex:0 0 32px!important;border-radius:10px!important;
+  background:rgba(255,255,255,.075)!important;color:#91c9c7!important
+ }
+ #management-hero.has-profile-nav>.top-profile>.top-quick-nav button:hover,
+ #management-hero.has-profile-nav>.top-profile>.top-quick-nav button.active{
+  background:rgba(48,163,155,.16)!important;border-color:rgba(78,190,180,.18)!important;
+  color:#fff!important;box-shadow:inset -3px 0 #36b8ad!important
+ }
+ #management-hero.has-profile-nav>.top-profile>.top-quick-nav button.top-nav-primary{
+  justify-content:flex-start!important;background:linear-gradient(100deg,#16847f,#20a69d)!important;
+  color:#fff!important;box-shadow:0 8px 18px rgba(13,140,132,.20)!important;margin:8px 0!important
+ }
+ #management-hero.has-profile-nav>.top-profile>.top-quick-nav button.top-nav-primary>span{
+  background:rgba(255,255,255,.16)!important;color:#fff!important
+ }
+ #management-hero.has-profile-nav>.top-profile>.top-quick-nav button.nav-logout{
+  margin-top:auto!important;color:#e7b8bd!important;border-top:1px solid rgba(255,255,255,.09)!important;
+  border-radius:0!important;padding-top:15px!important
+ }
+ #main-content.content{margin-right:272px!important;padding:24px 30px 44px!important}
+ #topbar{margin-right:272px!important}
+ body.home-dashboard-active #main-content.content{margin-right:272px!important;padding:0!important}
+ #management-hero.has-profile-nav>img.hero-industrial{width:calc(100% - 272px)!important;margin-right:272px!important}
+}
+@media(max-width:700px){
+ .role-screen{padding:28px 18px!important}
+ #auth-box{padding:24px!important}
+ #management-hero.has-profile-nav>.top-profile{display:none!important}
+ #main-content.content{margin:0!important}
+}
+</style>
 </head>
 <body>
 
