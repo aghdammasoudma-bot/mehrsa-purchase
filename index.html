@@ -1162,57 +1162,7 @@ body{background:var(--m-bg)!important;color:var(--m-ink)!important;font-family:"
  #main-content.content{}
 }
 </style>
-<style id="mx-sidebar-rebuild-v1">
-.mx-sidebar{
-  position:fixed;left:0;top:0;width:260px;height:100dvh;display:flex;flex-direction:column;
-  padding:16px 12px;gap:12px;box-sizing:border-box;background:#0B1224;direction:rtl;
-  color:#E6EDF7;z-index:5000;overflow:hidden;font-family:Vazirmatn,sans-serif;
-  border-right:1px solid rgba(255,255,255,.07);
-}
-.mx-brand{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;flex:0 0 auto;min-width:0}
-.mx-logo{display:block;width:auto;height:48px;max-width:150px;object-fit:contain;margin:0 auto 2px}
-.mx-brand-name{font:800 19px/1.2 Vazirmatn,sans-serif;letter-spacing:2px;color:#F3F7FC;direction:ltr}
-.mx-brand-subtitle{font:500 10px/1.4 Vazirmatn,sans-serif;letter-spacing:.7px;color:#91A2BA;direction:ltr}
-.mx-divider{width:100%;height:1px;background:rgba(230,237,247,.13);margin-top:9px}
-.mx-user{flex:0 0 auto;min-width:0}
-.mx-user-trigger{width:100%;min-width:0;min-height:64px;display:flex;align-items:center;justify-content:flex-start;gap:11px;
-  padding:9px 10px;border:1px solid rgba(230,237,247,.10);border-radius:10px;background:rgba(255,255,255,.035);
-  color:#E6EDF7;text-align:right;cursor:pointer;box-sizing:border-box}
-.mx-avatar{position:relative;display:grid;place-items:center;width:42px;height:42px;flex:0 0 42px;border-radius:50%;
-  background:#183B50;color:#EAFBFF;font:700 14px Vazirmatn,sans-serif;border:1px solid rgba(78,175,183,.35)}
-.mx-avatar:after{content:"";position:absolute;width:9px;height:9px;right:-1px;bottom:0;border-radius:50%;
-  background:#35C982;border:2px solid #0B1224;box-sizing:content-box}
-.mx-user-identity{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
-.mx-user-identity strong,.mx-user-identity small{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mx-user-identity strong{font:600 12px/1.6 Vazirmatn,sans-serif;color:#F1F5FB}
-.mx-user-identity small{font:400 10px/1.5 Vazirmatn,sans-serif;color:#9DAFC5}
-.mx-nav{display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;gap:4px;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden}
-.mx-item{display:flex;align-items:center;justify-content:flex-start;gap:12px;width:100%;height:46px;flex:0 0 46px;
-  padding:0 14px;border:0;border-radius:10px;background:transparent;color:#E6EDF7;
-  font:500 14px Vazirmatn,sans-serif;white-space:nowrap;cursor:pointer;box-sizing:border-box;text-align:right;
-  box-shadow:none;min-width:0}
-.mx-item b{font:inherit;white-space:nowrap;overflow:visible}
-.mx-icon{display:flex;align-items:center;justify-content:center;width:20px;height:20px;flex:0 0 20px;color:#AFC4D8}
-.mx-icon svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.mx-item:hover{background:rgba(255,255,255,.06)}
-.mx-item.active,.mx-item[aria-current="page"]{background:#2F8FA3;color:#fff}
-.mx-item.active .mx-icon,.mx-item[aria-current="page"] .mx-icon{color:#fff}
-.mx-logout{margin-top:auto;flex:0 0 46px;color:#F2D7DA;background:rgba(255,255,255,.025)}
-.mx-logout:hover{background:rgba(220,90,105,.13)}
-.mx-content{box-sizing:border-box;min-width:0;margin-left:260px;margin-right:0;width:auto}
-#topbar{margin-left:260px!important;margin-right:0!important;width:auto!important;box-sizing:border-box}
-.fiori-mobile-menu{display:inline-flex!important;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid rgba(158,181,214,.2)!important;border-radius:9px;background:#14223A!important;color:#E6EDF7!important;cursor:pointer}
-@media(max-width:900px){
-  .mx-sidebar{left:0;top:0;transform:translateX(-100%);transition:transform .22s ease;box-shadow:12px 0 32px rgba(0,0,0,.35)}
-  .mx-sidebar.mx-open{transform:translateX(0)}
-  .mx-content{margin-left:0!important;width:100%}
-  #topbar{margin-left:0!important;margin-right:0!important}
-  body.mx-drawer-open:after{content:"";position:fixed;inset:0;background:rgba(2,8,18,.58);z-index:4900}
-}
-@media(min-width:901px){
-  .mx-sidebar{transform:none}
-}
-</style>
+
 </head>
 <body>
 
@@ -1272,7 +1222,7 @@ body{background:var(--m-bg)!important;color:var(--m-ink)!important;font-family:"
     <button type="button" class="profile-menu-logout" onclick="closeProfileMenu();cloudLogout()"><span>↩</span> خروج از حساب</button>
   </div>
 </aside>
-<div class="mx-content" id="main-content" style="display:none">
+<div class="content mx-content" id="main-content" style="display:none">
   <section id="mehrsa-home-dashboard" aria-label="داشبورد اصلی"><iframe id="mehrsa-home-dashboard-frame" title="داشبورد نگهداری و تعمیرات" src="./dashboard-v1.html?embedded=1"></iframe></section>
   <div id="quick-actions" class="quick-actions" aria-hidden="true" style="display:none"></div>
   <div id="dashboard-kpis"></div>
@@ -3647,110 +3597,62 @@ function renderControlCenter(){
 @media(max-width:700px){}
 </style>
 
-<style id="mehrsa-sidebar-premium-20261222">
-/* Premium industrial navigation — SAP Fiori inspired */
-:root{--mehrsa-sidebar-width:276px}
-#top-profile{
- background:linear-gradient(180deg,#102A43 0%,#132F49 58%,#10263B 100%)!important;
- padding:22px 16px 16px!important;gap:0!important;
- border-right:1px solid #29465F!important;
- box-shadow:5px 0 24px rgba(16,39,60,.10)!important;
+
+
+
+
+
+
+<style id="mx-sidebar-rebuild-v1">
+.mx-sidebar{
+  position:fixed;left:0;top:0;width:260px;height:100dvh;display:flex;flex-direction:column;
+  padding:16px 12px;gap:12px;box-sizing:border-box;background:#0B1224;direction:rtl;
+  color:#E6EDF7;z-index:5000;overflow:hidden;font-family:Vazirmatn,sans-serif;
+  border-right:1px solid rgba(255,255,255,.07);
 }
-#top-profile:before{
- content:""!important;display:block!important;height:42px!important;flex:0 0 42px!important;
- margin:0 4px 20px!important;padding:0 0 15px!important;
- border-bottom:1px solid rgba(210,229,241,.14)!important;
- background:
- linear-gradient(135deg,#0A6ED1,#3A9BE8) right center/34px 34px no-repeat;
- border-radius:0!important;
-}
-#top-profile:after{
- content:"MEHRSA  /  TECHNICAL OPERATIONS";direction:ltr;
- display:block;position:absolute;top:32px;left:61px;
- color:#E7F0F7;font-size:10px;font-weight:800;letter-spacing:.75px;
- white-space:nowrap;pointer-events:none;
-}
-#topbar.top{border-bottom-color:#E5EBF0!important}
+.mx-brand{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;flex:0 0 auto;min-width:0}
+.mx-logo{display:block;width:auto;height:48px;max-width:150px;object-fit:contain;margin:0 auto 2px}
+.mx-brand-name{font:800 19px/1.2 Vazirmatn,sans-serif;letter-spacing:2px;color:#F3F7FC;direction:ltr}
+.mx-brand-subtitle{font:500 10px/1.4 Vazirmatn,sans-serif;letter-spacing:.7px;color:#91A2BA;direction:ltr}
+.mx-divider{width:100%;height:1px;background:rgba(230,237,247,.13);margin-top:9px}
+.mx-user{flex:0 0 auto;min-width:0}
+.mx-user-trigger{width:100%;min-width:0;min-height:64px;display:flex;align-items:center;justify-content:flex-start;gap:11px;
+  padding:9px 10px;border:1px solid rgba(230,237,247,.10);border-radius:10px;background:rgba(255,255,255,.035);
+  color:#E6EDF7;text-align:right;cursor:pointer;box-sizing:border-box}
+.mx-avatar{position:relative;display:grid;place-items:center;width:42px;height:42px;flex:0 0 42px;border-radius:50%;
+  background:#183B50;color:#EAFBFF;font:700 14px Vazirmatn,sans-serif;border:1px solid rgba(78,175,183,.35)}
+.mx-avatar:after{content:"";position:absolute;width:9px;height:9px;right:-1px;bottom:0;border-radius:50%;
+  background:#35C982;border:2px solid #0B1224;box-sizing:content-box}
+.mx-user-identity{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.mx-user-identity strong,.mx-user-identity small{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mx-user-identity strong{font:600 12px/1.6 Vazirmatn,sans-serif;color:#F1F5FB}
+.mx-user-identity small{font:400 10px/1.5 Vazirmatn,sans-serif;color:#9DAFC5}
+.mx-nav{display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;gap:4px;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden}
+.mx-item{display:flex;align-items:center;justify-content:flex-start;gap:12px;width:100%;height:46px;flex:0 0 46px;
+  padding:0 14px;border:0;border-radius:10px;background:transparent;color:#E6EDF7;
+  font:500 14px Vazirmatn,sans-serif;white-space:nowrap;cursor:pointer;box-sizing:border-box;text-align:right;
+  box-shadow:none;min-width:0}
+.mx-item b{font:inherit;white-space:nowrap;overflow:visible}
+.mx-icon{display:flex;align-items:center;justify-content:center;width:20px;height:20px;flex:0 0 20px;color:#AFC4D8}
+.mx-icon svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.mx-item:hover{background:rgba(255,255,255,.06)}
+.mx-item.active,.mx-item[aria-current="page"]{background:#2F8FA3;color:#fff}
+.mx-item.active .mx-icon,.mx-item[aria-current="page"] .mx-icon{color:#fff}
+.mx-logout{margin-top:auto;flex:0 0 46px;color:#F2D7DA;background:rgba(255,255,255,.025)}
+.mx-logout:hover{background:rgba(220,90,105,.13)}
+.mx-content{box-sizing:border-box;min-width:0;margin-left:260px;margin-right:0;width:auto}
+#topbar{margin-left:260px!important;margin-right:0!important;width:auto!important;box-sizing:border-box}
+.fiori-mobile-menu{display:inline-flex!important;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid rgba(158,181,214,.2)!important;border-radius:9px;background:#14223A!important;color:#E6EDF7!important;cursor:pointer}
 @media(max-width:900px){
- :root{--mehrsa-sidebar-width:0px}
- #top-profile{padding:22px 16px 16px!important}
- #top-profile:after{left:61px!important}
+  .mx-sidebar{left:0;top:0;transform:translateX(-100%);transition:transform .22s ease;box-shadow:12px 0 32px rgba(0,0,0,.35)}
+  .mx-sidebar.mx-open{transform:translateX(0)}
+  .mx-content{margin-left:0!important;width:100%}
+  #topbar{margin-left:0!important;margin-right:0!important}
+  body.mx-drawer-open:after{content:"";position:fixed;inset:0;background:rgba(2,8,18,.58);z-index:4900}
 }
-</style>
-
-
-<style id="mehrsa-menu-only-selected-concept">
-/* MENU ONLY — selected dark industrial navigation concept */
-:root{--mehrsa-sidebar-width:282px!important}
-#top-profile{
- width:282px!important;min-width:282px!important;max-width:282px!important;
- padding:25px 17px 19px!important;gap:17px!important;
- background:linear-gradient(165deg,#0D2238 0%,#12314B 58%,#10263D 100%)!important;
- border-right:1px solid rgba(255,255,255,.07)!important;
- box-shadow:5px 0 28px rgba(8,25,42,.18)!important;
-}
-#top-profile:before{
- content:"MEHRSA"!important;display:block!important;direction:ltr!important;text-align:left!important;
- color:#F5FAFF!important;font-size:23px!important;font-weight:900!important;letter-spacing:2.4px!important;
- line-height:1.2!important;padding:5px 9px 0!important;border:0!important;
-}
-#top-profile:after{
- content:"TECHNICAL OPERATIONS"!important;display:block!important;direction:ltr!important;text-align:left!important;
- color:#80A9C5!important;font-size:9px!important;font-weight:800!important;letter-spacing:1.8px!important;
- margin-top:-15px!important;padding:0 10px 17px!important;border-bottom:1px solid rgba(211,231,246,.13)!important;
-}
-@media(max-width:900px){
- :root{--mehrsa-sidebar-width:0px!important}
- #top-profile{width:min(300px,88vw)!important;min-width:min(300px,88vw)!important;max-width:min(300px,88vw)!important}
-}
-</style>
-
-<style id="mehrsa-sidebar-redesign-20261222">
-/* Sidebar-only redesign. Existing application logic, permissions and routes are untouched. */
-:root{--mehrsa-sidebar-width:260px}
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
-#top-profile,
-.management-hero.has-profile-nav>#top-profile{
- position:fixed!important;z-index:1600!important;inset:0 auto 0 0!important;
- width:260px!important;min-width:260px!important;max-width:260px!important;
- height:100vh!important;height:100dvh!important;min-height:100vh!important;max-height:100vh!important;
- box-sizing:border-box!important;margin:0!important;padding:20px 16px 16px!important;
- display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;
- gap:0!important;overflow-x:hidden!important;overflow-y:auto!important;
- direction:rtl!important;text-align:right!important;
- background:#0B1224!important;color:#E6EDF7!important;
- border:0!important;border-right:1px solid rgba(230,237,247,.08)!important;border-radius:0!important;
- box-shadow:5px 0 24px rgba(3,8,20,.18)!important;
- font-family:"Vazirmatn",Tahoma,sans-serif!important;
-}
-#top-profile:before, #top-profile:after{content:none!important;display:none!important}
-#top-profile .mehrsa-sidebar-divider{
- flex:0 0 1px!important;height:1px!important;width:100%!important;margin:0 0 15px!important;
- background:rgba(230,237,247,.13)!important;
-}
-#topbar.top{width:auto!important}
-#main-content.content{width:auto!important;max-width:none!important}
-body.home-dashboard-active #main-content.content{}
-#mehrsa-home-dashboard iframe{width:100%!important}
-.fiori-mobile-menu{display:inline-flex!important;align-items:center!important;justify-content:center!important}
 @media(min-width:901px){
- #top-profile.nav-open{transform:translateX(-100%)!important;visibility:hidden!important;pointer-events:none!important}
- body:has(#top-profile.nav-open) #topbar.top, body:has(#top-profile.nav-open) #main-content.content, body:has(#top-profile.nav-open) body.home-dashboard-active #main-content.content{}
+  .mx-sidebar{transform:none}
 }
-@media(max-width:900px){
- #top-profile{
-  left:0!important;right:auto!important;top:0!important;bottom:0!important;
-  width:min(280px,86vw)!important;min-width:min(280px,86vw)!important;max-width:min(280px,86vw)!important;
-  height:100dvh!important;max-height:100dvh!important;z-index:5000!important;
-  transform:translateX(-105%)!important;visibility:visible!important;pointer-events:auto!important;
-  transition:transform .24s ease!important;box-shadow:8px 0 30px rgba(0,0,0,.32)!important;
- }
- #top-profile.nav-open{transform:translateX(0)!important}
- #topbar.top{}
- #main-content.content{}
- body.home-dashboard-active #main-content.content{}
-}
-@media(prefers-reduced-motion:reduce){#top-profile{transition:none!important}}
 </style>
 </body>
 </html>
@@ -3764,10 +3666,7 @@ body.home-dashboard-active #main-content.content{}
 #drawer .drawer{width:min(520px,92vw)!important;max-width:92vw!important}
 @media(max-width:700px){#drawer .drawer{width:100%!important;max-width:100%!important}}
 </style>
-<style id="mehrsa-menu-layout-authoritative-20261118">
-@media(max-width:700px){
-}
-</style>
+
 
 
 <style id="mehrsa-accessibility-and-accordion-20261118">
@@ -4250,31 +4149,7 @@ html, body, #main-content{color:var(--app-text)!important}
 </style>
 
 
-<style id="mehrsa-desktop-nav-two-col-registration-20261118">
-/* Desktop only: keep DOM order and behavior; make Register occupy both grid columns */
-@media(min-width:701px){
-  #management-hero .top-profile .top-quick-nav{
-    display:grid!important;
-    grid-template-columns:repeat(2,minmax(0,1fr))!important;
-    grid-auto-flow:row dense!important;
-    grid-auto-rows:minmax(38px,1fr)!important;
-    gap:6px!important;
-    align-content:stretch!important;
-    height:auto!important;
-    max-height:100%!important;
-    overflow:visible!important;
-  }
-  #management-hero .top-profile .top-quick-nav>button.top-nav-primary{
-    grid-column:1 / -1!important;
-    width:100%!important;
-    min-width:0!important;
-    height:38px!important;
-    min-height:38px!important;
-    max-height:38px!important;
-    justify-content:center!important;
-  }
-}
-</style>
+
 
 
 <style id="mehrsa-control-center-number-emphasis-20261121">
@@ -4354,320 +4229,12 @@ html, body, #main-content{color:var(--app-text)!important}
 </style>
 
 
-<style id="mehrsa-left-sidebar-layout-20261125">
-/* Desktop layout: persistent left navigation, full-width workspace on the right.
-   Existing navigation buttons and view handlers remain unchanged. */
-@media (min-width: 901px){
-  :root{--mehrsa-sidebar-width:258px}
-  html,body{min-height:100%;background:#F2F5F8!important}
-  body{overflow-x:hidden!important}
-  #topbar#topbar{
-    display:flex!important;position:sticky!important;top:0!important;z-index:90!important;
-    box-sizing:border-box!important;width:auto!important;margin:0 0 0 var(--mehrsa-sidebar-width)!important;
-    min-height:76px!important;padding:0 28px!important;align-items:center!important;
-    background:#FFFFFF!important;color:#17324A!important;border-bottom:1px solid #DCE5EC!important;
-    box-shadow:0 2px 10px rgba(18,48,70,.045)!important
-  }
-  #topbar .topbar-head{width:100%!important;display:flex!important;align-items:center!important;justify-content:flex-start!important}
-  #topbar .topbar-brand .h1{font-size:19px!important;font-weight:900!important;color:#17324A!important}
-  #topbar .top-sub{color:#6B7E8C!important;font-size:11px!important}
-  .management-hero.has-profile-nav{
-    display:block!important;direction:rtl!important;box-sizing:border-box!important;
-    width:auto!important;max-width:none!important;margin:0 0 0 var(--mehrsa-sidebar-width)!important;
-    padding:18px 24px 0!important;background:transparent!important
-  }
-  .management-hero.has-profile-nav>.hero-industrial{
-    display:block!important;box-sizing:border-box!important;width:100%!important;
-    min-height:170px!important;height:170px!important;margin:0!important;padding:0!important;
-    border:1px solid #D6E2EA!important;border-radius:15px!important;
-    background-image:url('./mehrsa-banner.png?v=20261128')!important;
-    background-size:cover!important;background-position:center 48%!important;
-    box-shadow:0 5px 18px rgba(22,53,76,.09)!important
-  }
-  #management-hero .hero-caption{display:none!important}
-  .management-hero.has-profile-nav>.top-profile{
-    position:fixed!important;inset:0 auto 0 0!important;z-index:120!important;
-    display:flex!important;box-sizing:border-box!important;flex-direction:column!important;
-    align-items:stretch!important;justify-content:flex-start!important;gap:12px!important;
-    width:var(--mehrsa-sidebar-width)!important;height:100vh!important;min-height:100vh!important;
-    max-height:100vh!important;margin:0!important;padding:16px 12px 18px!important;
-    overflow:hidden!important;border:0!important;border-right:1px solid #17445D!important;
-    border-radius:0!important;background:linear-gradient(180deg,#082B46 0%,#073653 58%,#06263F 100%)!important;
-    box-shadow:5px 0 24px rgba(7,31,49,.16)!important
-  }
-  .management-hero.has-profile-nav>.top-profile:before{
-    content:"";display:block;flex:0 0 112px;width:100%;height:112px;
-    background-image:url('./logo_mehrsa_shimi.png');background-repeat:no-repeat;
-    background-position:center;background-size:contain;
-    border-bottom:1px solid rgba(220,240,248,.22);margin-bottom:3px
-  }
-  .management-hero.has-profile-nav>.top-profile:after{
-    content:"";position:absolute;z-index:0;left:0;right:0;bottom:0;height:205px;
-    background-image:linear-gradient(180deg,#073653 0%,rgba(7,54,83,.56) 35%,rgba(7,38,63,.15) 100%),url('./mehrsa-banner.png?v=20261128');
-    background-repeat:no-repeat;background-size:cover;background-position:center bottom;
-    opacity:.42;pointer-events:none
-  }
-  #management-hero .top-profile-trigger{
-    position:relative!important;z-index:2!important;display:flex!important;align-items:center!important;
-    width:100%!important;min-height:62px!important;padding:8px 9px!important;
-    background:rgba(255,255,255,.07)!important;border:1px solid rgba(220,240,248,.16)!important;
-    border-radius:10px!important;color:#F4FAFD!important
-  }
-  #management-hero .top-profile-avatar{background:#0C7890!important;border-color:#54B9C4!important;color:#fff!important}
-  #management-hero .top-profile-identity strong{color:#FFFFFF!important}
-  #management-hero .top-profile-identity small{color:#B9D2DF!important}
-  #management-hero .top-profile-chevron{color:#D4E8F0!important}
-  #management-hero .top-quick-nav{
-    position:relative!important;z-index:2!important;display:flex!important;flex:1 1 auto!important;
-    flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;
-    width:100%!important;max-height:none!important;height:auto!important;overflow-y:auto!important;
-    gap:6px!important;padding:8px 0 10px!important;margin:0!important;
-    border:0!important;border-top:1px solid rgba(220,240,248,.18)!important;
-    direction:rtl!important;background:transparent!important
-  }
-  #management-hero .top-quick-nav button{
-    display:flex!important;align-items:center!important;justify-content:flex-start!important;
-    box-sizing:border-box!important;width:100%!important;min-width:0!important;min-height:46px!important;
-    padding:9px 11px!important;gap:10px!important;border:1px solid transparent!important;
-    border-radius:9px!important;background:transparent!important;color:#E0EDF4!important;
-    text-align:right!important;font-size:12px!important;font-weight:750!important;
-    box-shadow:none!important;white-space:nowrap!important
-  }
-  #management-hero .top-quick-nav button>span{
-    display:grid!important;place-items:center!important;flex:0 0 29px!important;
-    width:29px!important;height:29px!important;border-radius:8px!important;
-    background:rgba(255,255,255,.09)!important;color:#C5E5EF!important
-  }
-  #management-hero .top-quick-nav button:hover,
-  #management-hero .top-quick-nav button.active,
-  #management-hero .top-quick-nav button.home-nav-button{
-    background:linear-gradient(100deg,#087F9A,#0796A8)!important;
-    border-color:rgba(113,220,225,.35)!important;color:#FFFFFF!important;
-    box-shadow:0 5px 14px rgba(0,15,30,.16)!important
-  }
-  #management-hero .top-quick-nav button.top-nav-primary{
-    background:#EAF8FA!important;border:1px solid #B7E3E8!important;color:#07536C!important;
-    font-weight:900!important
-  }
-  #management-hero .top-quick-nav button.top-nav-primary>span{
-    background:#CDEFF1!important;color:#08758A!important
-  }
-  #management-hero .top-quick-nav button.nav-logout{margin-top:auto!important;color:#F5D8D8!important}
-  #management-hero .top-profile-menu{z-index:5!important}
-  #main-content.content{
-    box-sizing:border-box!important;width:auto!important;max-width:none!important;
-    margin:0 0 0 var(--mehrsa-sidebar-width)!important;padding:16px 24px 34px!important
-  }
-  #main-content #quick-actions{max-width:none!important}
-  #main-content #dashboard-kpis{width:100%!important}
-  #main-content .request-workspace{width:100%!important}
-  #mobile-bottom-nav{display:none!important}
-}
-@media (min-width:701px) and (max-width:900px){
-}
-@media (max-width:700px){
-  #topbar#topbar{display:none!important}
-}
-</style>
 
 
-<style id="mehrsa-option2-industrial-column-layout-20261125">
-/* Option 2: industrial, professional dashboard. CSS-only; preserve markup, handlers and data. */
-@media (min-width:901px){
-  :root{--mehrsa-sidebar-width:244px}
-  html,body{background:#F1F5F7!important;color:#193344!important}
-  #topbar#topbar{
-    min-height:68px!important;height:68px!important;
-    padding:0 26px!important;background:#FFFFFF!important;
-    border-bottom:1px solid #D8E4E9!important;
-    box-shadow:0 3px 14px rgba(8,43,62,.055)!important
-  }
-  #topbar .topbar-brand .h1{font-size:20px!important;font-weight:900!important;color:#12384D!important}
-  #topbar .top-sub{font-size:11px!important;color:#69808C!important}
-  .management-hero.has-profile-nav{padding:14px 22px 0!important}
-  .management-hero.has-profile-nav>.hero-industrial{
-    height:126px!important;min-height:126px!important;border-radius:13px!important;
-    border:1px solid #D4E1E7!important;
-    background-image:linear-gradient(90deg,rgba(5,40,61,.10),rgba(5,40,61,.02)),url('./mehrsa-banner.png?v=20261128')!important;
-    background-size:cover!important;background-position:center 48%!important;
-    box-shadow:0 5px 18px rgba(8,43,62,.08)!important
-  }
-  .management-hero.has-profile-nav>.top-profile{
-    width:var(--mehrsa-sidebar-width)!important;
-    background:linear-gradient(180deg,#07334F 0%,#06415A 54%,#062B45 100%)!important;
-    border-right:1px solid #0C5268!important;
-    box-shadow:5px 0 24px rgba(5,35,54,.16)!important;
-    padding:15px 12px 17px!important;gap:10px!important
-  }
-  .management-hero.has-profile-nav>.top-profile:before{
-    flex-basis:94px!important;height:94px!important;margin-bottom:5px!important;
-    background-size:contain!important;border-bottom:1px solid rgba(222,242,248,.2)!important
-  }
-  .management-hero.has-profile-nav>.top-profile:after{opacity:.30!important}
-  #management-hero .top-profile-trigger{
-    min-height:58px!important;background:rgba(255,255,255,.075)!important;
-    border:1px solid rgba(220,240,248,.17)!important;border-radius:10px!important
-  }
-  #management-hero .top-quick-nav{
-    gap:7px!important;padding:10px 0!important;
-    border-top:1px solid rgba(220,240,248,.18)!important
-  }
-  #management-hero .top-quick-nav button{
-    min-height:44px!important;height:44px!important;padding:7px 10px!important;
-    border-radius:9px!important;font-size:12px!important;font-weight:750!important;
-    color:#E6F1F5!important
-  }
-  #management-hero .top-quick-nav button>span{
-    width:29px!important;height:29px!important;flex-basis:29px!important;
-    border-radius:8px!important;background:rgba(255,255,255,.10)!important;color:#BFE5EB!important
-  }
-  #management-hero .top-quick-nav button:hover,
-  #management-hero .top-quick-nav button.active,
-  #management-hero .top-quick-nav button.home-nav-button{
-    background:linear-gradient(100deg,#07829A,#079FB0)!important;
-    border-color:rgba(128,226,230,.35)!important;color:#fff!important
-  }
-  #management-hero .top-quick-nav button.top-nav-primary{
-    background:#E8F7F8!important;border:1px solid #B9E3E7!important;color:#07536A!important;
-    box-shadow:0 4px 12px rgba(0,20,35,.12)!important
-  }
-  #management-hero .top-quick-nav button.top-nav-primary>span{
-    background:#CDECEF!important;color:#08758A!important
-  }
-  #main-content.content{
-    padding:15px 22px 38px!important;
-    background:transparent!important
-  }
-  #dashboard-kpis .kpi-row{
-    grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important
-  }
-  #dashboard-kpis .kpi{
-    min-height:88px!important;padding:13px 15px!important;
-    border:1px solid #D8E5E9!important;border-radius:12px!important;
-    background:linear-gradient(145deg,#FFFFFF,#F8FBFC)!important;
-    box-shadow:0 4px 14px rgba(12,52,70,.055)!important
-  }
-  #dashboard-kpis .kpi:before{
-    width:4px!important;background:linear-gradient(180deg,#43B9B2,#087889)!important
-  }
-  #dashboard-kpis .kpi-n{font-size:27px!important;color:#123C50!important;font-weight:900!important}
-  #dashboard-kpis .kpi-l{font-size:11px!important;color:#647D89!important}
-  #mehrsa-control-center{
-    margin:0 0 14px!important;padding:16px!important;
-    border:1px solid #D9E5E9!important;border-radius:13px!important;
-    background:#FFFFFF!important;box-shadow:0 4px 15px rgba(12,52,70,.045)!important
-  }
-  #mehrsa-control-center .cc-head{margin-bottom:12px!important}
-  #mehrsa-control-center .cc-metrics{gap:10px!important}
-  #mehrsa-control-center .cc-metric{
-    border:1px solid #DCE7EA!important;border-radius:11px!important;
-    background:linear-gradient(145deg,#fff,#F7FAFB)!important;padding:13px!important
-  }
-  #mehrsa-control-center .cc-metric strong{font-size:27px!important;color:#123C50!important;font-weight:900!important}
-  .request-workspace{
-    display:grid!important;grid-template-columns:minmax(290px,.76fr) minmax(0,1.72fr)!important;
-    direction:rtl!important;gap:13px!important;align-items:start!important;margin-top:14px!important
-  }
-  .request-detail-column,.request-list-column{
-    border:1px solid #D9E4E9!important;border-radius:13px!important;
-    background:#FFFFFF!important;box-shadow:0 4px 16px rgba(12,52,70,.05)!important;
-    overflow:auto!important
-  }
-  .request-detail-column{
-    position:sticky!important;top:82px!important;max-height:calc(100vh - 98px)!important;padding:15px!important
-  }
-  .request-list-column{padding:14px!important}
-  .request-detail-heading{
-    padding:12px 13px!important;margin:-15px -15px 13px!important;
-    background:linear-gradient(100deg,#08798D,#07546D)!important;
-    color:#FFFFFF!important;border:0!important;border-radius:12px 12px 0 0!important
-  }
-  .request-detail-heading span{color:#FFFFFF!important;font-size:14px!important;font-weight:850!important}
-  .request-detail-heading small{color:#D4EDF0!important}
-  #req-list>.stitle{font-size:13px!important;color:#173D50!important;font-weight:850!important}
-  #req-list .request-table-wrap{border:1px solid #DCE6EB!important;border-radius:9px!important}
-  #req-list .request-table thead th{
-    background:#EAF1F4!important;color:#24495B!important;font-weight:850!important
-  }
-  #req-list .request-table tbody td{color:#263F4D!important}
-  #req-list .request-row:hover td{background:#F0F8F8!important}
-  #req-list .request-row.selected td{background:#E7F4F4!important}
-  #mobile-bottom-nav{display:none!important}
-}
-@media (min-width:701px) and (max-width:900px){
-}
-@media(max-width:700px){
-}
-@media print{
-  #topbar#topbar{display:none!important}
-  #main-content.content{padding:0!important}
-}
-</style>
 
-<style id="mehrsa-option2-fixed-left-sidebar-correction-20261125">
-@media(min-width:901px){
- :root{--mehrsa-sidebar-width:248px}
- #main-content.content{width:auto!important;max-width:none!important;padding:10px 22px 38px!important;box-sizing:border-box!important;background:#F1F5F7!important}
- #topbar.top{}
- #dashboard-kpis .kpi-row{grid-template-columns:repeat(4,minmax(0,1fr))!important}
- .request-workspace{grid-template-columns:minmax(290px,.76fr) minmax(0,1.72fr)!important}
-}
-@media(min-width:701px) and (max-width:900px){
- :root{--mehrsa-sidebar-width:218px}
- #main-content.content{width:auto!important;max-width:none!important;padding:12px!important;box-sizing:border-box!important}
- .request-workspace{grid-template-columns:1fr!important}
- .request-detail-column{position:static!important;max-height:none!important}
-}
-@media(max-width:700px){
- #main-content.content{}
-}
-@media print{
- #main-content.content{padding:0!important}
-}
 
-/* Final corrections: full banner, single-column navigation, dashboard width, native print/PDF. */
-@media(min-width:701px){
- .management-hero.has-profile-nav>.hero-industrial{
-  box-sizing:border-box!important;width:auto!important;height:auto!important;
-  aspect-ratio:8.25/1!important;min-height:88px!important;max-height:170px!important;
-  background-size:contain!important;background-position:center center!important;
-  background-repeat:no-repeat!important;background-color:#10243A!important;
-  overflow:hidden!important;
- }
- .management-hero.has-profile-nav>.top-profile>.top-quick-nav{
-  display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;
-  align-items:stretch!important;justify-content:flex-start!important;
-  width:100%!important;gap:7px!important;overflow-y:auto!important;overflow-x:hidden!important;
- }
-}
-#mehrsa-control-center .cc-dashboard-layout{display:block!important;width:100%!important;max-width:none!important}
-#mehrsa-control-center .cc-dashboard-main{display:block!important;width:100%!important;max-width:none!important;min-width:0!important}
-#mehrsa-control-center .cc-head-brand{display:flex!important;align-items:center!important;gap:0!important}
-#mehrsa-control-center .cc-brand-logo{display:none!important}
-.print-toolbar{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;flex-wrap:wrap!important}
-.print-actions{display:flex!important;align-items:center!important;gap:8px!important;flex-wrap:wrap!important}
-.print-toolbar button{display:inline-flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
-@media(max-width:700px){
-}
-@media print{
- @page{size:A4 portrait;margin:12mm}
- html, body{background:#fff!important;color:#111!important;direction:rtl!important}
- body.mehrsa-print-requests *, body.mehrsa-print-work *{visibility:hidden!important}
- body.mehrsa-print-requests #req-list, body.mehrsa-print-requests #req-list *, body.mehrsa-print-work #work-orders, body.mehrsa-print-work #work-orders *{visibility:visible!important}
- body.mehrsa-print-requests #req-list, body.mehrsa-print-work #work-orders{
-  display:block!important;position:absolute!important;top:0!important;left:0!important;
-  width:100%!important;max-width:none!important;margin:0!important;padding:0!important;
-  border:0!important;box-shadow:none!important;background:#fff!important;overflow:visible!important;
-  direction:rtl!important;color:#111!important;
- }
- body.mehrsa-print-requests #req-list .print-toolbar, body.mehrsa-print-work #work-orders .print-toolbar, body.mehrsa-print-requests #req-list button, body.mehrsa-print-work #work-orders button{display:none!important}
- body.mehrsa-print-requests #req-list .request-table-wrap{overflow:visible!important}
- body.mehrsa-print-requests #req-list .request-table{width:100%!important;min-width:0!important;font-size:10px!important;direction:rtl!important}
- body.mehrsa-print-requests #req-list .request-table th, body.mehrsa-print-requests #req-list .request-table td{color:#111!important;border:1px solid #999!important}
- body.mehrsa-print-requests #req-list .request-table tr{break-inside:avoid!important;page-break-inside:avoid!important}
- body.mehrsa-print-requests #req-list .stitle, body.mehrsa-print-work #work-orders{font-family:Tahoma,"Segoe UI",Arial,sans-serif!important}
-}
-</style>
+
+
 
 <style id="mehrsa-banner-natural-image-final-20261130">
 @media(min-width:701px) and (max-width:900px){
@@ -4680,34 +4247,11 @@ html, body, #main-content{color:var(--app-text)!important}
 }
 </style>
 
-<style id="mehrsa-home-dashboard-sidebar-20261130">
-:root{--mehrsa-sidebar-width:258px}
-@media(min-width:901px){
- #main-content.content{width:auto!important;max-width:none!important;padding:18px 26px 40px!important}
- #topbar{padding-left:calc(var(--mehrsa-sidebar-width) + 22px)!important}
-}
-@media(max-width:900px){
- #main-content.content{padding:12px 14px 90px!important}
-}
-</style>
+
 
 
 <!-- Final RTL sidebar placement: user's visual left menu moves to visual right -->
-<style id="mehrsa-right-fixed-sidebar-final-20261130">
-:root{--mehrsa-sidebar-width:258px}
-#main-content.content{
- width:auto!important;max-width:none!important;margin-left:0!important;
- padding:18px 26px 40px!important;box-sizing:border-box!important;
-}
-#topbar{margin-left:0!important;padding-right:22px!important;padding-left:22px!important;width:auto!important;box-sizing:border-box!important}
-body.home-dashboard-active #main-content.content{margin-left:0!important;padding:0!important}
-body.home-dashboard-active #mehrsa-home-dashboard{margin-right:0!important;width:100%!important}
-body.home-dashboard-active #mehrsa-home-dashboard iframe{width:100%!important;height:100vh!important}
-@media(max-width:700px){
- #main-content.content{margin-left:0!important;padding:12px 10px 80px!important}
- #topbar{margin-left:0!important}
-}
-</style>
+
 
 
 <style id="mehrsa-sap-fiori-industrial-shell-20261222">
@@ -4787,37 +4331,3 @@ window.addEventListener("message",function(event){
 });
 </script>
 
-<style id="mehrsa-fiori-sidebar-final-20261222">
-/* Final structural correction: persistent sidebar independent of the hero/banner. */
-:root{--mehrsa-sidebar-width:264px}
-#top-profile:before{
- content:"MEHRSA  |  OPERATIONS";display:block;direction:ltr;text-align:left;
- color:#AFC6DA;font-size:10px;font-weight:700;letter-spacing:1.25px;
- padding:5px 8px 15px;border-bottom:1px solid rgba(255,255,255,.12);
-}
-#topbar.top{position:sticky!important;top:0!important;z-index:300!important;width:auto!important;height:56px!important;min-height:56px!important;padding:0 24px!important;display:flex!important;align-items:center!important;background:#fff!important;border:0!important;border-bottom:1px solid #D9E0E7!important;box-shadow:none!important}
-#main-content.content{width:auto!important;max-width:none!important;padding:18px 24px 40px!important;box-sizing:border-box!important;background:#F5F7F9!important;min-height:calc(100vh - 56px)!important}
-body.home-dashboard-active #topbar{display:none!important}
-body.home-dashboard-active #main-content.content{padding:0!important;min-height:100vh!important}
-#mehrsa-home-dashboard{width:100%!important;max-width:none!important;min-height:100vh!important;margin:0!important;padding:0!important}
-#mehrsa-home-dashboard iframe{display:block!important;width:100%!important;height:100vh!important;min-height:100vh!important;border:0!important}
-.fiori-mobile-menu{display:none!important}
-@media(max-width:900px){
- #top-profile{
-  left:0!important;right:auto!important;width:min(286px,86vw)!important;min-width:min(286px,86vw)!important;max-width:min(286px,86vw)!important;
-  transform:translateX(-105%)!important;transition:transform .22s ease!important;z-index:1800!important;
-  box-shadow:5px 0 24px rgba(0,0,0,.22)!important;
- }
- #top-profile.nav-open{transform:translateX(0)!important}
- #topbar.top{padding:0 14px!important}
- #main-content.content{padding:14px 14px 80px!important}
- body.home-dashboard-active #main-content.content{padding:0!important}
- .fiori-mobile-menu{display:inline-flex!important;align-items:center!important;justify-content:center!important}
-}
-@media(max-width:650px){#main-content.content{padding:12px 10px 80px!important}}
-@media print{
- #top-profile{display:none!important}
- #topbar.top{}
- #main-content.content{padding:0!important}
-}
-</style>
