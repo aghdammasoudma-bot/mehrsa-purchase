@@ -1366,9 +1366,9 @@ body{background:var(--m-bg)!important;color:var(--m-ink)!important;font-family:"
 </div>
 
 <!-- CONTENT -->
-<section class="management-hero has-profile-nav" id="management-hero" style="display:none"><img class="hero-industrial" src="./mehrsa-banner.png?v=20261130-full" alt="بنر سامانه عملیات فنی مهرسا" decoding="async"><div class="top-profile" id="top-profile">
+<section class="management-hero has-profile-nav" id="management-hero" style="display:none"><div class="top-profile" id="top-profile">
       <button class="top-profile-trigger" id="top-profile-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="top-profile-menu" onclick="toggleProfileMenu(event)">
-        <span class="top-profile-avatar" id="top-profile-avatar">؟</span>
+        
         <span class="top-profile-identity"><strong id="top-name"></strong><small id="top-role"></small></span>
         <span class="top-profile-chevron">⌄</span>
       </button>
@@ -1389,7 +1389,7 @@ body{background:var(--m-bg)!important;color:var(--m-ink)!important;font-family:"
         <div class="top-profile-menu-title">حساب کاربری</div>
         <button type="button" class="profile-menu-logout" onclick="closeProfileMenu();cloudLogout()"><span>↩</span> خروج از حساب</button>
       </div>
-    </div><div class="hero-caption">سامانه عملیات فنی</div></section>
+    </div></section>
 <div class="content" id="main-content" style="display:none">
   <section id="mehrsa-home-dashboard" aria-label="داشبورد اصلی"><iframe id="mehrsa-home-dashboard-frame" title="داشبورد نگهداری و تعمیرات" src="./dashboard-v1.html?embedded=1"></iframe></section>
   <div id="quick-actions" class="quick-actions" aria-hidden="true" style="display:none"></div>
@@ -5557,3 +5557,90 @@ window.addEventListener("message",function(event){
   if(event.data?.type==="mehrsa:new-request" && typeof openNewRequest==="function")openNewRequest();
 });
 </script>
+
+<style id="mehrsa-fiori-sidebar-final-20261222">
+/* Final structural correction: persistent sidebar independent of the hero/banner. */
+:root{--mehrsa-sidebar-width:264px}
+#management-hero.management-hero{
+ display:block!important;position:static!important;inset:auto!important;
+ width:auto!important;max-width:none!important;height:0!important;min-height:0!important;
+ margin:0!important;padding:0!important;overflow:visible!important;background:transparent!important;
+ border:0!important;box-shadow:none!important;
+}
+#management-hero>.top-profile,
+.management-hero.has-profile-nav>.top-profile,
+.top-profile#top-profile{
+ position:fixed!important;z-index:1600!important;top:0!important;bottom:0!important;
+ left:0!important;right:auto!important;width:var(--mehrsa-sidebar-width)!important;
+ min-width:var(--mehrsa-sidebar-width)!important;max-width:var(--mehrsa-sidebar-width)!important;
+ height:100vh!important;height:100dvh!important;min-height:100vh!important;max-height:100vh!important;
+ margin:0!important;padding:20px 14px 18px!important;box-sizing:border-box!important;
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:14px!important;
+ overflow-y:auto!important;overflow-x:hidden!important;transform:none!important;visibility:visible!important;
+ border:0!important;border-right:1px solid #29435B!important;border-radius:0!important;
+ background:#142B42!important;box-shadow:2px 0 12px rgba(18,43,66,.12)!important;color:#F7F9FB!important;
+}
+#top-profile:before{
+ content:"MEHRSA  |  OPERATIONS";display:block;direction:ltr;text-align:left;
+ color:#AFC6DA;font-size:10px;font-weight:700;letter-spacing:1.25px;
+ padding:5px 8px 15px;border-bottom:1px solid rgba(255,255,255,.12);
+}
+#top-profile .top-profile-trigger{
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;
+ width:100%!important;min-height:54px!important;padding:9px 10px!important;
+ border:1px solid rgba(255,255,255,.12)!important;border-radius:7px!important;
+ background:#1D3B57!important;color:#fff!important;text-align:right!important;
+}
+#top-profile .top-profile-identity{display:flex!important;flex-direction:column!important;align-items:flex-start!important;min-width:0!important;gap:3px!important}
+#top-profile .top-profile-identity strong{color:#fff!important;font-size:12px!important;font-weight:700!important}
+#top-profile .top-profile-identity small{color:#B9CAD8!important;font-size:10px!important}
+#top-profile .top-profile-chevron{margin-right:auto!important;color:#B9CAD8!important}
+#top-profile .top-quick-nav{
+ display:flex!important;position:static!important;flex:1 1 auto!important;flex-direction:column!important;
+ align-items:stretch!important;justify-content:flex-start!important;width:100%!important;
+ max-height:none!important;height:auto!important;overflow:visible!important;gap:4px!important;
+ padding:14px 0!important;margin:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
+}
+#top-profile .top-quick-nav:before{
+ content:"منوی اصلی";display:block;color:#8EA6BB;font-size:10px;font-weight:700;padding:0 11px 8px;
+}
+#top-profile .top-quick-nav button{
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:11px!important;
+ width:100%!important;min-width:0!important;min-height:42px!important;height:auto!important;
+ padding:8px 11px!important;border:1px solid transparent!important;border-radius:6px!important;
+ background:transparent!important;color:#D5E0E9!important;font-size:12px!important;font-weight:600!important;
+ text-align:right!important;white-space:normal!important;box-shadow:none!important;opacity:1!important;visibility:visible!important;
+}
+#top-profile .top-quick-nav button>span{display:grid!important;place-items:center!important;flex:0 0 22px!important;width:22px!important;height:22px!important;color:#AFC7D9!important;background:transparent!important}
+#top-profile .top-quick-nav button:hover{background:#244761!important;color:#fff!important}
+#top-profile .top-quick-nav button.active{background:#0A6ED1!important;border-color:#0A6ED1!important;color:#fff!important}
+#top-profile .top-quick-nav button.active>span{color:#fff!important}
+#top-profile .top-quick-nav button.top-nav-primary{margin:7px 0 8px!important;justify-content:center!important;min-height:43px!important;background:#0A6ED1!important;border-color:#0A6ED1!important;color:#fff!important}
+#top-profile .top-quick-nav button.nav-logout{margin-top:auto!important;border-top:1px solid rgba(255,255,255,.12)!important;border-radius:0!important;padding-top:14px!important;color:#F2B8B5!important}
+#topbar.top{position:sticky!important;top:0!important;z-index:300!important;margin:0 0 0 var(--mehrsa-sidebar-width)!important;width:auto!important;height:56px!important;min-height:56px!important;padding:0 24px!important;display:flex!important;align-items:center!important;background:#fff!important;border:0!important;border-bottom:1px solid #D9E0E7!important;box-shadow:none!important}
+#main-content.content{width:auto!important;max-width:none!important;margin:0 0 0 var(--mehrsa-sidebar-width)!important;padding:18px 24px 40px!important;box-sizing:border-box!important;background:#F5F7F9!important;min-height:calc(100vh - 56px)!important}
+body.home-dashboard-active #topbar{display:none!important}
+body.home-dashboard-active #main-content.content{margin:0 0 0 var(--mehrsa-sidebar-width)!important;padding:0!important;min-height:100vh!important}
+#mehrsa-home-dashboard{width:100%!important;max-width:none!important;min-height:100vh!important;margin:0!important;padding:0!important}
+#mehrsa-home-dashboard iframe{display:block!important;width:100%!important;height:100vh!important;min-height:100vh!important;border:0!important}
+.fiori-mobile-menu{display:none!important}
+@media(max-width:900px){
+ #top-profile{
+  left:0!important;right:auto!important;width:min(286px,86vw)!important;min-width:min(286px,86vw)!important;max-width:min(286px,86vw)!important;
+  transform:translateX(-105%)!important;transition:transform .22s ease!important;z-index:1800!important;
+  box-shadow:5px 0 24px rgba(0,0,0,.22)!important;
+ }
+ #top-profile.nav-open{transform:translateX(0)!important}
+ #topbar.top{margin:0!important;padding:0 14px!important}
+ #main-content.content{margin:0!important;padding:14px 14px 80px!important}
+ body.home-dashboard-active #main-content.content{margin:0!important;padding:0!important}
+ .fiori-mobile-menu{display:inline-flex!important;align-items:center!important;justify-content:center!important}
+}
+@media(max-width:650px){#main-content.content{padding:12px 10px 80px!important}}
+@media print{
+ #top-profile{display:none!important}
+ #topbar.top{margin:0!important}
+ #main-content.content{margin:0!important;padding:0!important}
+}
+</style>
