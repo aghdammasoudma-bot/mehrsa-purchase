@@ -2573,12 +2573,23 @@ if ('serviceWorker' in navigator) {
 function printSection(elementId,title){
  const source=document.getElementById(elementId);
  if(!source){alert("محتوای قابل چاپ پیدا نشد.");return;}
- document.body.classList.remove("mehrsa-print-requests","mehrsa-print-work");
- document.body.classList.add(elementId==="work-orders"?"mehrsa-print-work":"mehrsa-print-requests");
- document.body.dataset.printTitle=String(title||"گزارش فنی");
+ const previous=document.getElementById("mehrsa-print-root");
+ if(previous) previous.remove();
+ const root=document.createElement("section");
+ root.id="mehrsa-print-root";
+ root.dir="rtl";
+ const heading=document.createElement("h2");
+ heading.className="mehrsa-print-heading";
+ heading.textContent=String(title||"گزارش فنی");
+ root.appendChild(heading);
+ const copy=source.cloneNode(true);
+ copy.removeAttribute("id");
+ copy.querySelectorAll(".print-toolbar,button,.actions,.fab,.no-print,.request-ops").forEach(el=>el.remove());
+ root.appendChild(copy);
+ document.body.appendChild(root);
  const cleanup=()=>{
-  document.body.classList.remove("mehrsa-print-requests","mehrsa-print-work");
-  delete document.body.dataset.printTitle;
+  const node=document.getElementById("mehrsa-print-root");
+  if(node) node.remove();
   window.removeEventListener("afterprint",cleanup);
  };
  window.addEventListener("afterprint",cleanup);
@@ -4106,42 +4117,21 @@ body.home-dashboard-active #main-content.mx-content{margin-left:260px!important;
 }
 @media(min-width:901px){.mx-sidebar{transform:none}.mx-sidebar.mx-collapsed{transform:translateX(-100%)}body.mx-sidebar-collapsed #main-content.mx-content{margin-left:0!important}body.mx-sidebar-collapsed #topbar{margin-left:0!important}}
 </style>
-<style id="mehrsa-print-only-list-v1">
+<style id="mehrsa-print-only-list-v2">
+#mehrsa-print-root{display:none}
 @page{size:A4 landscape;margin:10mm}
 @media print{
-  html,body{width:100%!important;min-height:0!important;margin:0!important;padding:0!important;background:#fff!important;overflow:visible!important}
-  body.mehrsa-print-requests *{visibility:hidden!important}
-  body.mehrsa-print-requests #req-list,
-  body.mehrsa-print-requests #req-list *{visibility:visible!important}
-  body.mehrsa-print-requests #req-list{
-    position:absolute!important;left:0!important;top:0!important;width:100%!important;max-width:none!important;
-    margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:#fff!important;
-    overflow:visible!important;direction:rtl!important
-  }
-  body.mehrsa-print-requests #req-list .print-toolbar,
-  body.mehrsa-print-requests #req-list button,
-  body.mehrsa-print-requests #req-list .actions,
-  body.mehrsa-print-requests #req-list .fab,
-  body.mehrsa-print-requests #req-list .no-print{display:none!important}
-  body.mehrsa-print-requests #req-list .request-table-wrap{width:100%!important;max-width:none!important;overflow:visible!important;border:0!important;box-shadow:none!important}
-  body.mehrsa-print-requests #req-list .request-table{width:100%!important;min-width:0!important;border-collapse:collapse!important;table-layout:auto!important;font-size:9pt!important}
-  body.mehrsa-print-requests #req-list .request-table thead{display:table-header-group!important}
-  body.mehrsa-print-requests #req-list .request-table tr,
-  body.mehrsa-print-requests #req-list .req-card{break-inside:avoid!important;page-break-inside:avoid!important}
-  body.mehrsa-print-requests #req-list .request-table th,
-  body.mehrsa-print-requests #req-list .request-table td{padding:5px 7px!important;font-size:8.5pt!important;color:#111!important}
-  body.mehrsa-print-requests #req-list .req-card{box-shadow:none!important;break-inside:avoid!important;page-break-inside:avoid!important}
-  body.mehrsa-print-requests #req-list .request-ops,
-  body.mehrsa-print-requests #req-list .request-ops *{display:none!important}
-  body.mehrsa-print-requests #req-list .stitle{margin:0 0 8px!important;padding:0!important;color:#111!important}
-  body.mehrsa-print-requests #req-list *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
-  body.mehrsa-print-work *{visibility:hidden!important}
-  body.mehrsa-print-work #work-orders,
-  body.mehrsa-print-work #work-orders *{visibility:visible!important}
-  body.mehrsa-print-work #work-orders{position:absolute!important;left:0!important;top:0!important;width:100%!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important}
-  body.mehrsa-print-work #work-orders .print-toolbar,
-  body.mehrsa-print-work #work-orders button,
-  body.mehrsa-print-work #work-orders .no-print{display:none!important}
+ html,body{width:100%!important;min-height:0!important;margin:0!important;padding:0!important;background:#fff!important;overflow:visible!important}
+ body>*:not(#mehrsa-print-root){display:none!important}
+ #mehrsa-print-root{display:block!important;position:static!important;width:100%!important;margin:0!important;padding:0!important;border:0!important;background:#fff!important;color:#111!important;direction:rtl!important;font-family:Vazirmatn,Tahoma,sans-serif!important}
+ #mehrsa-print-root .mehrsa-print-heading{display:block!important;margin:0 0 10mm!important;padding:0 0 4mm!important;border-bottom:1px solid #bbb!important;font-size:15pt!important;color:#111!important;text-align:right!important}
+ #mehrsa-print-root .request-table-wrap{width:100%!important;max-width:none!important;overflow:visible!important;border:0!important;box-shadow:none!important}
+ #mehrsa-print-root .request-table{width:100%!important;min-width:0!important;border-collapse:collapse!important;table-layout:auto!important;font-size:9pt!important}
+ #mehrsa-print-root .request-table thead{display:table-header-group!important}
+ #mehrsa-print-root .request-table tr,#mehrsa-print-root .req-card{break-inside:avoid!important;page-break-inside:avoid!important}
+ #mehrsa-print-root .request-table th,#mehrsa-print-root .request-table td{padding:5px 7px!important;font-size:8.5pt!important;color:#111!important;border:1px solid #ccc!important}
+ #mehrsa-print-root .req-card{box-shadow:none!important;break-inside:avoid!important;page-break-inside:avoid!important}
+ #mehrsa-print-root *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
 }
 </style>
 </body>
