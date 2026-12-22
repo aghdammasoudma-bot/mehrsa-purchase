@@ -1618,7 +1618,8 @@ async function saveDB(){
 // ════ ROLE ════
 function setRole(role,user,title){
   currentRole=role;currentUser=user;currentTitle=title;
-  document.getElementById("role-screen").style.display="none";
+  const loginScreen=document.getElementById("role-screen");
+  if(loginScreen){loginScreen.hidden=true;loginScreen.style.display="none";}
   document.getElementById("topbar").style.display="flex";
   document.getElementById("main-content").style.display="block";
   document.getElementById("management-hero").style.display="block";
@@ -1673,7 +1674,8 @@ document.addEventListener("click",function(event){
 document.addEventListener("keydown",function(event){if(event.key==="Escape")closeProfileMenu();});
 
 function showRoleScreen(){
-  document.getElementById("role-screen").style.display="flex";
+  const loginScreen=document.getElementById("role-screen");
+  if(loginScreen){loginScreen.hidden=false;loginScreen.style.display="flex";}
   document.getElementById("topbar").style.display="none";
   document.getElementById("main-content").style.display="none";
 }
