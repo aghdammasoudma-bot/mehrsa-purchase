@@ -5550,3 +5550,10 @@ body.home-dashboard-active #main-content.content{
  #main-content.content{margin:0!important;padding:0!important}
 }
 </style>
+
+<script id="mehrsa-fiori-home-actions-20261222">
+window.addEventListener("message",function(event){
+  if(event.source!==document.getElementById("mehrsa-home-dashboard-frame")?.contentWindow)return;
+  if(event.data?.type==="mehrsa:new-request" && typeof openNewRequest==="function")openNewRequest();
+});
+</script>
